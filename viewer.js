@@ -75,12 +75,40 @@ async function boot() {
     if (Math.abs(renderer.getPixelRatio() - want) > 0.01 || full === 'force') { renderer.setPixelRatio(want); renderer.setSize(W, H, false); }
     sharp = !!full || quality >= 1 || !PHONE;
   }
+  // Hero: de auto precies passend maken in de vrije ruimte onder de knoppen en boven de scrollknop
+  const worldBox = new THREE.Box3().setFromObject(car);
+  const corners = [];
+  for (const x of [worldBox.min.x, worldBox.max.x]) for (const y of [worldBox.min.y, worldBox.max.y]) for (const z of [worldBox.min.z, worldBox.max.z]) corners.push(new THREE.Vector3(x, y, z));
+  function project(az, el, d) {
+    camera.position.set(Math.sin(az) * Math.cos(el) * d, target.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
+    camera.lookAt(target); camera.clearViewOffset(); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    let t = Infinity, bt = -Infinity, l = Infinity, r = -Infinity;
+    for (const c of corners) { const p = c.clone().project(camera); const y = (1 - p.y) / 2 * H, x = (p.x + 1) / 2 * W; t = Math.min(t, y); bt = Math.max(bt, y); l = Math.min(l, x); r = Math.max(r, x); }
+    return { top: t, bot: bt, h: bt - t, w: r - l };
+  }
+  function fitHero() {
+    const act = document.querySelector('.hero-act'), btn = document.getElementById('next');
+    if (!act) return;
+    const a0 = act.getBoundingClientRect().bottom - scrolly.getBoundingClientRect().top;
+    const b0 = btn ? btn.offsetTop - 16 : H - 100;
+    const bandTop = a0 + (mobile ? 28 : 36), bandBot = Math.max(bandTop + 120, b0);
+    const K = KEYS[0], fit = Math.max(1, (mobile ? 1.45 : 1.75) / camera.aspect), D0 = baseDist * fit;
+    const m0 = project(K.az, K.el, D0);
+    // De bounding box is ruimer dan de auto zelf: met 1,12 vult de auto de vrije band goed
+    const wantH = Math.min((bandBot - bandTop) * 1.12, W * 0.78 * (m0.h / m0.w));
+    const D = D0 * (m0.h / wantH);
+    const m = project(K.az, K.el, D);
+    K.d = D / (baseDist * fit);
+    K.oy = -(((bandTop + bandBot) / 2) - (m.top + m.bot) / 2) / H;
+  }
+
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; mobile = W < 700;
     top = scrolly.getBoundingClientRect().top + scrollY;
     span = Math.max(1, scrolly.offsetHeight - H); // H = vaste stage-hoogte (svh), niet afhankelijk van de adresbalk
     camera.aspect = W / H;
     applySize('force');
+    fitHero();
     need = true;
   }
 
@@ -105,7 +133,7 @@ async function boot() {
     camera.position.set(Math.sin(az) * Math.cos(el) * d, target.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
     camera.lookAt(target);
     const ox = mobile ? 0 : lerp(a.ox, b.ox, f);
-    const oy = mobile ? (i === 0 ? lerp(a.oy * 0.7, MOBILE_OY, f) : MOBILE_OY) : lerp(a.oy, b.oy, f);
+    const oy = mobile ? (i === 0 ? lerp(a.oy, MOBILE_OY, f) : MOBILE_OY) : lerp(a.oy, b.oy, f);
     camera.setViewOffset(W, H, -ox * W, oy * H, W, H);
   }
   function frame(now) {
@@ -144,6 +172,7 @@ async function boot() {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { need = true; start(); } }, { rootMargin: '100px' }).observe(scrolly);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { need = true; start(); } });
   resize();
+  if (document.fonts) document.fonts.ready.then(() => { resize(); need = true; start(); });
   place(cur);
   renderer.compile(scene, camera);
   renderer.render(scene, camera);
