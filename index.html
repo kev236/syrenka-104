@@ -123,12 +123,12 @@
     <style>
       .facts{border-block:1px solid var(--line)}
       .facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
-      .facts div{padding:22px 0 22px 24px;border-left:1px solid var(--line)}.facts div:first-child{border-left:0;padding-left:0}
+      .facts dl>div{padding:22px 0 22px 24px;border-left:1px solid var(--line)}.facts dl>div:first-child{border-left:0;padding-left:0}
       .facts dt{font-size:14px;color:var(--muted)}
       .facts dd{margin:4px 0 0;font:700 clamp(24px,2.6vw,34px) 'Fraunces',Georgia,serif;white-space:nowrap}
       .facts dd small{font-size:16px;font-weight:600}
       .facts dd.tbd{font-size:clamp(20px,2vw,26px)}
-      @media(max-width:700px){.facts dl{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+      @media(max-width:700px){.facts dl{grid-template-columns:1fr 1fr}.facts dl>div:nth-child(3){border-left:0;padding-left:0}.facts dl>div:nth-child(n+3){border-top:1px solid var(--line)}}
     </style>
     <section class="facts" aria-label="Najważniejsze dane">
       <div class="wrap">
