@@ -59,7 +59,7 @@
   </svg>
 
   <style>
-    .nav{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(23,19,14,.92);border-bottom:1px solid var(--line);padding-block:12px}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:40;background:#17130e;border-bottom:1px solid var(--line);padding-block:12px}
     .nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{font:600 16px Inter,sans-serif;letter-spacing:.02em;padding:12px 0}
     .links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
@@ -371,6 +371,7 @@
   <style>
     .dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:45;display:flex;gap:10px;transform:translateY(160%);transition:transform .4s var(--ease)}
     .dock.on{transform:none}
+    body.menu-open .dock{transform:translateY(160%)}
     .dock .btn{box-shadow:0 10px 30px rgba(0,0,0,.45);min-height:52px}
     .dock .btn-red{flex:1}
     .up-btn{background:#f1e7d2;color:#221b13;border-color:#f1e7d2}
@@ -401,6 +402,7 @@
       if (open) sheet.hidden = false;
       requestAnimationFrame(() => sheet.classList.toggle('open', open));
       document.body.style.overflow = open ? 'hidden' : '';
+      document.body.classList.toggle('menu-open', open);
       outside.forEach(el => el && (el.inert = open));
       if (open) setTimeout(() => sheet.querySelector('a').focus(), 60);
       else setTimeout(() => { if (!sheet.classList.contains('open')) sheet.hidden = true; }, 420);
