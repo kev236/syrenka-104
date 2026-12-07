@@ -154,7 +154,7 @@
           api.addEventListener('viewerready', () => {
             api.getCameraLookAt((err, cam) => {
               if (err) return;
-              const [px, py, pz] = cam.position, [tx, ty, tz] = cam.target, k = innerWidth < 600 ? 1.9 : 1.6;
+              const [px, py, pz] = cam.position, [tx, ty, tz] = cam.target, k = innerWidth < 600 ? 1.75 : 1.35;
               api.setCameraLookAt([tx + (px - tx) * k, ty + (py - ty) * k, tz + (pz - tz) * k], cam.target, 0);
             });
           });
