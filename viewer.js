@@ -92,7 +92,10 @@ async function boot() {
   let cur = targetP(), need = true, visible = true, running = false, prev = performance.now(), slow = 0, fast = 0, frames = 0;
   function place(p) {
     const q = p * (KEYS.length - 1);
-    const i = Math.max(0, Math.min(KEYS.length - 2, Math.floor(q))), f = ease(Math.min(1, Math.max(0, q - i)));
+    const i = Math.max(0, Math.min(KEYS.length - 2, Math.floor(q)));
+    // Rustmoment: rond elke stap (waar de tekst staat) blijft de camera even stil
+    const HOLD = 0.2, raw = Math.min(1, Math.max(0, q - i));
+    const f = ease(Math.min(1, Math.max(0, (raw - HOLD) / (1 - 2 * HOLD))));
     const a = KEYS[i], b = KEYS[i + 1];
     const az = lerp(a.az, b.az, f), el = lerp(a.el, b.el, f);
     const d = lerp(a.d, b.d, f) * baseDist * Math.max(1, (mobile ? 1.45 : 1.75) / camera.aspect);
@@ -107,7 +110,7 @@ async function boot() {
     const dt = Math.max(0, now - prev); prev = Math.max(prev, now);
     const goal = targetP(), diff = goal - cur;
     if (Math.abs(diff) > 0.0004 || need) {
-      cur = reduced ? goal : Math.min(1, Math.max(0, cur + diff * Math.min(1, Math.max(0.08, dt / 90))));
+      cur = reduced ? goal : Math.min(1, Math.max(0, cur + diff * Math.min(1, Math.max(0.08, dt / (PHONE ? 90 : 45)))));
       // Tijdens beweging: resolutie omlaag als frames te traag zijn, weer omhoog als het ruim lukt
       frames++;
       if (PHONE && frames > 30 && dt < 200) {

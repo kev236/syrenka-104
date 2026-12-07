@@ -421,7 +421,7 @@
     next.addEventListener('click', () => {
       const i = stepNow(), top = scr.getBoundingClientRect().top + scrollY;
       const to = i >= 3 ? document.getElementById('zdjecia').getBoundingClientRect().top + scrollY - 70 : top + (i + 1) * innerHeight;
-      scrollTo({ top: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (window.__smoothGo) window.__smoothGo(to); else scrollTo({ top: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
 
     // Udostępnij: systeemmenu op telefoon, anders link kopiëren
@@ -433,6 +433,38 @@
       try { await navigator.clipboard.writeText(url); say('Link skopiowany — możesz go wkleić znajomemu'); }
       catch { say('Skopiuj adres: ' + url); }
     }));
+
+    // Desktop met scrollwiel: soepel en gecontroleerd scrollen, en in de 3D-intro zacht inklikken op elke stap
+    if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      let target = scrollY, pos = scrollY, anim = false, idle;
+      const maxY = () => document.documentElement.scrollHeight - innerHeight;
+      const loop = () => {
+        pos += (target - pos) * 0.1;
+        if (Math.abs(target - pos) < 0.5) { pos = target; anim = false; }
+        scrollTo(0, pos);
+        if (anim) requestAnimationFrame(loop);
+      };
+      const go = y => { target = Math.max(0, Math.min(maxY(), y)); if (!anim) { anim = true; pos = scrollY; requestAnimationFrame(loop); } };
+      // Na het wielen: dicht bij een stap? Dan rustig naar die stap glijden
+      const settle = () => {
+        const r = scr.getBoundingClientRect(), top = r.top + scrollY, end = top + r.height - innerHeight;
+        if (target < top - 4 || target > end + 4) return;
+        const step = Math.round((target - top) / innerHeight), snap = top + step * innerHeight;
+        if (Math.abs(snap - target) < innerHeight * 0.32) go(snap);
+      };
+      addEventListener('wheel', e => {
+        if (e.ctrlKey || lb.open || sheet.classList.contains('open')) return;
+        e.preventDefault();
+        const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+        go(target + Math.max(-240, Math.min(240, d)));
+        clearTimeout(idle); idle = setTimeout(settle, 160);
+      }, { passive: false });
+      // Andere manieren van scrollen (toetsenbord, scrollbalk, links) gewoon laten werken
+      addEventListener('scroll', () => { if (!anim) { target = pos = scrollY; } }, { passive: true });
+      document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); go(el.getBoundingClientRect().top + scrollY - 70); history.replaceState(null, '', a.getAttribute('href')); });
+      window.__smoothGo = go;
+    }
 
     const shots = [...document.querySelectorAll('[data-full]')], lb = document.getElementById('lb');
     const lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
