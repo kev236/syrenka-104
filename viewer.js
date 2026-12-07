@@ -8,9 +8,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Camerastanden per stap: hoek rond de auto (az), hoogte (el), afstand (d), verschuiving van de auto in beeld (ox, oy)
 const KEYS = [
   { az: 0.72, el: 0.14, d: 1.25, ox: 0,     oy: -0.3 }, // hero: auto onder de titel
-  { az: 0.10, el: 0.10, d: 0.80, ox: 0.16,  oy: 0.02 },  // przód (tekst links)
-  { az: 1.57, el: 0.05, d: 0.92, ox: -0.16, oy: 0.02 },  // profil (tekst rechts)
-  { az: 2.62, el: 0.22, d: 0.84, ox: 0.16,  oy: 0.02 },  // tył (tekst links)
+  { az: 0.10, el: 0.10, d: 0.92, ox: 0.16,  oy: 0.04 },  // przód (tekst links)
+  { az: 1.57, el: 0.06, d: 1.30, ox: -0.14, oy: 0.08 },  // profil (tekst rechts)
+  { az: 2.62, el: 0.20, d: 1.12, ox: 0.12,  oy: 0.06 },  // tył (tekst links)
 ];
 const MOBILE_OY = 0.2; // telefoon: tekst onderin, auto omhoog
 
