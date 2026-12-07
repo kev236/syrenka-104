@@ -112,8 +112,7 @@ async function boot() {
   const start = () => { if (!running && visible) { running = true; prev = performance.now(); requestAnimationFrame(frame); } };
 
   addEventListener('scroll', start, { passive: true });
-  new ResizeObserver(() => { resize(); start(); }).observe(stage);
-  addEventListener('load', resize);
+  new ResizeObserver(() => { resize(); need = true; start(); }).observe(stage);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { need = true; start(); } }, { rootMargin: '100px' }).observe(scrolly);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { need = true; start(); } });
   resize();
