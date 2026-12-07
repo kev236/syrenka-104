@@ -52,7 +52,7 @@
       </div>
       <div class="stage" id="stage">
         <canvas id="car3d"></canvas>
-        <div class="model-tag">Syrena 104 — 3D-impressie</div>
+        <div class="model-tag">Syrena 104 — 3D-model naar foto’s</div>
         <div class="drag-hint">↔ Sleep om de auto te draaien</div>
       </div>
     </section>
@@ -81,6 +81,7 @@
       .card h3{font:700 26px 'Fraunces',serif;margin:0 0 18px}.card p{color:#c3cbc8;line-height:1.7;margin:0 0 14px}
       table{width:100%;border-collapse:collapse;font-size:15px}td{padding:12px 0;border-top:1px solid var(--line)}td:first-child{color:var(--muted)}td:last-child{text-align:right}
       .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+      .shot{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.shot:hover img{transform:scale(1.04)}
       .ph{aspect-ratio:4/3;border-radius:16px;border:1px dashed rgba(243,238,228,.25);display:grid;place-items:center;color:#7f8d88;font-size:14px;text-align:center;padding:10px}
       .faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary:after{content:"+";color:var(--red);font-size:22px}.faq details[open] summary:after{content:"–"}.faq details p{color:#b3bdb9;line-height:1.7;margin:12px 0 0;max-width:680px}
       .faq details:last-child{border-bottom:1px solid var(--line)}
@@ -99,7 +100,7 @@
           <table>
             <tr><td>Model</td><td>Syrena 104</td></tr>
             <tr><td>Bouwjaar</td><td class="tbd">volgt</td></tr>
-            <tr><td>Kleur</td><td class="tbd">volgt</td></tr>
+            <tr><td>Kleur</td><td>Wit, rood interieur</td></tr>
             <tr><td>Kilometerstand</td><td class="tbd">volgt</td></tr>
             <tr><td>Motor</td><td>842 cc tweetakt</td></tr>
             <tr><td>Staat</td><td>Schoongemaakt</td></tr>
@@ -108,8 +109,10 @@
           </table>
         </article>
       </div>
-      <div class="gallery" aria-label="Foto's">
-        <div class="ph">Foto voorkant</div><div class="ph">Foto zijkant</div><div class="ph">Foto achterkant</div>
+      <div class="gallery" aria-label="Foto's van de auto">
+        <a class="shot" href="img/voor-links.jpg"><img src="img/voor-links.jpg" alt="Witte Syrena 104 schuin van voren, linkerkant" loading="lazy" width="1600" height="901"></a>
+        <a class="shot" href="img/voor-rechts.jpg"><img src="img/voor-rechts.jpg" alt="Witte Syrena 104 schuin van voren, rechterkant" loading="lazy" width="1600" height="901"></a>
+        <a class="shot" href="img/achter.jpg"><img src="img/achter.jpg" alt="Witte Syrena 104 schuin van achteren" loading="lazy" width="1600" height="901"></a>
         <div class="ph">Interieur</div><div class="ph">Motor</div><div class="ph">Dashboard &amp; teller</div>
       </div>
     </section>
@@ -135,84 +138,7 @@
   </main>
   <footer><span>Particuliere verkoop · niet gelieerd aan FSO of FSM</span><span>Syrena 104</span><span>Made with miłość.</span></footer>
 
-  <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-    const canvas=document.querySelector('#car3d'), stage=document.querySelector('#stage');
-    const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-    renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
-    const scene=new THREE.Scene();
-    const camera=new THREE.PerspectiveCamera(33,1,.1,100); camera.position.set(6.4,3.0,8.4); camera.lookAt(0,.75,0);
-    scene.add(new THREE.HemisphereLight(0xfff4e0,0x14221e,2.1));
-    const key=new THREE.DirectionalLight(0xffffff,3.0); key.position.set(4,8,6); scene.add(key);
-    const rimL=new THREE.DirectionalLight(0xff6b74,1.6); rimL.position.set(-5,3,-4); scene.add(rimL);
-    const fill=new THREE.PointLight(0x9fd0c0,30,18); fill.position.set(0,3,5); scene.add(fill);
-
-    const car=new THREE.Group(); scene.add(car);
-    const paint=new THREE.MeshPhysicalMaterial({color:0xb8262f,metalness:.35,roughness:.3,clearcoat:1,clearcoatRoughness:.1});
-    const roofMat=new THREE.MeshPhysicalMaterial({color:0xf1e9d6,metalness:.2,roughness:.35,clearcoat:1});
-    const chrome=new THREE.MeshStandardMaterial({color:0xe6e9ec,metalness:1,roughness:.12});
-    const glass=new THREE.MeshPhysicalMaterial({color:0x1a2a30,metalness:.3,roughness:.08,transparent:true,opacity:.85});
-    const rubber=new THREE.MeshStandardMaterial({color:0x0a0b0c,roughness:.85});
-    const whitewall=new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.6});
-    const lamp=new THREE.MeshBasicMaterial({color:0xfff6d8});
-    const tail=new THREE.MeshBasicMaterial({color:0xff2a35});
-    const dark=new THREE.MeshStandardMaterial({color:0x121715,roughness:.6});
-
-    function mesh(geo,mat,parent=car,pos=[0,0,0],rot=[0,0,0],scl=[1,1,1]){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.rotation.set(...rot);m.scale.set(...scl);parent.add(m);return m}
-
-    // Rounded body tub
-    mesh(new THREE.CapsuleGeometry(.6,3.0,12,32),paint,car,[0,.8,0],[Math.PI/2,0,0],[1.32,1,.78]);
-    // Bulbous fenders
-    for(const x of [-.74,.74]) for(const z of [-1.2,1.25]) mesh(new THREE.SphereGeometry(1,32,20),paint,car,[x,.78,z],[0,0,0],[.36,.4,.86]);
-    // Rounded hood hump
-    mesh(new THREE.SphereGeometry(1,32,20),paint,car,[0,.98,1.15],[0,0,0],[.7,.26,1.0]);
-    // Greenhouse: glass dome + painted roof cap
-    mesh(new THREE.SphereGeometry(1,40,24),glass,car,[0,1.18,-.25],[0,0,0],[.72,.56,1.08]);
-    mesh(new THREE.SphereGeometry(1,40,24,0,Math.PI*2,0,Math.PI*.3),roofMat,car,[0,1.17,-.25],[0,0,0],[.74,.6,1.12]);
-    // Window pillars
-    for(const s of [-1,1]){
-      mesh(new THREE.BoxGeometry(.05,.5,.08),roofMat,car,[s*.66,1.35,-.25],[0,0,s*.25]);
-      mesh(new THREE.BoxGeometry(.04,.03,2.6),chrome,car,[s*.86,.86,0]); // side chrome strip
-      mesh(new THREE.BoxGeometry(.06,.05,.18),chrome,car,[s*.83,.98,.15]); // door handle
-    }
-    // Chrome bumpers with over-riders
-    for(const z of [2.12,-2.1]){
-      mesh(new THREE.CapsuleGeometry(.07,1.5,8,16),chrome,car,[0,.52,z],[0,0,Math.PI/2]);
-      for(const s of [-1,1]) mesh(new THREE.CapsuleGeometry(.05,.16,6,12),chrome,car,[s*.45,.6,z+(z>0?.03:-.03)]);
-    }
-    // Grille
-    mesh(new THREE.SphereGeometry(1,24,12),dark,car,[0,.75,2.0],[0,0,0],[.34,.13,.08]);
-    for(let i=-3;i<=3;i++) mesh(new THREE.BoxGeometry(.025,.2,.04),chrome,car,[i*.08,.75,2.07]);
-    // Round headlights with chrome rings
-    for(const s of [-1,1]){
-      mesh(new THREE.CylinderGeometry(.14,.14,.06,32),lamp,car,[s*.74,.92,2.06],[Math.PI/2,0,0]);
-      mesh(new THREE.TorusGeometry(.15,.025,10,32),chrome,car,[s*.74,.92,2.08]);
-      mesh(new THREE.SphereGeometry(.06,16,12),lamp,car,[s*.45,.68,2.08]); // fog/indicator
-      mesh(new THREE.SphereGeometry(1,20,14),tail,car,[s*.74,.9,-2.03],[0,0,0],[.08,.12,.05]); // tail lights
-    }
-    // Wheels with whitewalls and hubcaps
-    for(const x of [-.82,.82]) for(const z of [-1.2,1.25]){
-      const w=new THREE.Group(); w.position.set(x,.42,z); car.add(w);
-      mesh(new THREE.CylinderGeometry(.42,.42,.26,40),rubber,w,[0,0,0],[0,0,Math.PI/2]);
-      mesh(new THREE.TorusGeometry(.3,.055,12,40),whitewall,w,[Math.sign(x)*.13,0,0],[0,Math.PI/2,0]);
-      mesh(new THREE.SphereGeometry(1,24,16),chrome,w,[Math.sign(x)*.12,0,0],[0,0,0],[.06,.2,.2]);
-    }
-    // Floor + soft shadow
-    mesh(new THREE.CircleGeometry(4.3,64),new THREE.MeshBasicMaterial({color:0x0a1412,transparent:true,opacity:.8}),scene,[0,.015,0],[-Math.PI/2,0,0]);
-    mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.5}),scene,[0,.02,0],[-Math.PI/2,0,0],[1,1.6,1]);
-
-    function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-    const ro=new ResizeObserver(resize); ro.observe(stage); resize();
-
-    let dragging=false,lastX=0,targetY=-.4;
-    stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId)});
-    stage.addEventListener('pointerup',()=>dragging=false);
-    stage.addEventListener('pointercancel',()=>dragging=false);
-    stage.addEventListener('pointermove',e=>{if(!dragging)return;targetY+=(e.clientX-lastX)*.009;lastX=e.clientX});
-    const clock=new THREE.Clock();
-    (function animate(){requestAnimationFrame(animate);if(!dragging)targetY+=.002;car.rotation.y+=(targetY-car.rotation.y)*.055;car.position.y=Math.sin(clock.getElapsedTime()*1.1)*.02;renderer.render(scene,camera)})();
-
-  </script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="car.js"></script>
 </body>
 </html>
