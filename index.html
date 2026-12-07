@@ -437,7 +437,7 @@
     // Desktop met scrollwiel: soepel en gecontroleerd scrollen, en in de 3D-intro zacht inklikken op elke stap
     if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.style.scrollBehavior = 'auto';
-      let target = scrollY, pos = scrollY, anim = false, idle;
+      let target = scrollY, pos = scrollY, anim = false, idle, dir = 1;
       const maxY = () => document.documentElement.scrollHeight - innerHeight;
       const loop = () => {
         pos += (target - pos) * 0.1;
@@ -449,14 +449,17 @@
       // Na het wielen: dicht bij een stap? Dan rustig naar die stap glijden
       const settle = () => {
         const r = scr.getBoundingClientRect(), top = r.top + scrollY, end = top + r.height - innerHeight;
-        if (target < top - 4 || target > end + 4) return;
-        const step = Math.round((target - top) / innerHeight), snap = top + step * innerHeight;
-        if (Math.abs(snap - target) < innerHeight * 0.32) go(snap);
+        if (target < top - 4 || target > end - 4) return;
+        // In de scrollrichting inklikken: een klein wieltikje schuift door naar de volgende stap
+        const s = (target - top) / innerHeight;
+        const step = dir > 0 ? Math.ceil(s - 0.08) : Math.floor(s + 0.08);
+        go(top + Math.max(0, Math.min(Math.round((end - top) / innerHeight), step)) * innerHeight);
       };
       addEventListener('wheel', e => {
         if (e.ctrlKey || lb.open || sheet.classList.contains('open')) return;
         e.preventDefault();
         const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+        dir = Math.sign(d) || dir;
         go(target + Math.max(-240, Math.min(240, d)));
         clearTimeout(idle); idle = setTimeout(settle, 160);
       }, { passive: false });
