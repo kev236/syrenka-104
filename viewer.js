@@ -79,7 +79,7 @@ async function boot() {
     const a = KEYS[i], b = KEYS[i + 1];
     const idle = reduced ? 0 : Math.sin((now - t0) / 3500) * 0.12 * Math.max(0, 1 - p * 2); // zachte zwaai in de hero
     const az = lerp(a.az, b.az, f) + idle, el = lerp(a.el, b.el, f);
-    const d = lerp(a.d, b.d, f) * baseDist * Math.max(1, 1.75 / camera.aspect);
+    const d = lerp(a.d, b.d, f) * baseDist * Math.max(1, (mobile ? 1.45 : 1.75) / camera.aspect);
     camera.position.set(Math.sin(az) * Math.cos(el) * d, target.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
     camera.lookAt(target);
     const ox = mobile ? 0 : lerp(a.ox, b.ox, f);
