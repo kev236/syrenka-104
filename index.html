@@ -1,168 +1,323 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Syrena 104 na sprzedaż</title>
-  <meta name="description" content="Na sprzedaż: odziedziczona Syrena 104, wyczyszczona i gotowa dla nowego właściciela. Auto znajduje się w Polsce." />
-  <meta name="robots" content="noindex" />
+  <meta name="description" content="Na sprzedaż: odziedziczona Syrena 104, wyczyszczona i gotowa dla nowego właściciela. Auto znajduje się w Polsce.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d1a17">
+  <meta property="og:title" content="Syrena 104 na sprzedaż">
+  <meta property="og:description" content="Rodzinna pamiątka szuka nowego właściciela. Auto znajduje się w Polsce.">
+  <meta property="og:image" content="img/voor-rechts.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/voor-rechts-800.jpg" imagesrcset="img/voor-rechts-800.jpg 800w, img/voor-rechts.jpg 1600w" imagesizes="(max-width: 900px) 100vw, 60vw">
   <style>
-    :root{--bg:#0d1a17;--panel:#13241f;--muted:#93a39d;--white:#f3eee4;--red:#e0313f;--line:rgba(243,238,228,.13)}
-    *{box-sizing:border-box;min-width:0} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:clip}
-    a{color:inherit;text-decoration:none} button{font:inherit}
-    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-    header{height:82px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}
-    .logo{font:700 26px 'Fraunces',serif;letter-spacing:.02em}.logo span{color:var(--red)}
-    nav{display:flex;gap:38px;color:#b7c1bd;font-size:14px}
-    nav a:hover{color:var(--red)} .nav-right{display:flex;align-items:center;gap:18px;font-size:13px}
-    .flag{display:inline-block;width:22px;height:14px;background:linear-gradient(#fff 50%,var(--red) 50%);border-radius:2px;vertical-align:-2px;margin-right:6px}
-    .hero{min-height:calc(100vh - 82px);position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);align-items:center;padding:6vh 6vw 5vh;overflow:hidden}
-    .hero:before{content:"";position:absolute;width:60vw;height:60vw;max-width:850px;max-height:850px;border-radius:50%;background:radial-gradient(circle,rgba(224,49,63,.13),rgba(224,49,63,0) 68%);right:4%;top:4%;pointer-events:none}
-    .copy{position:relative;z-index:2}.kicker{font-size:14px;color:var(--red);font-weight:700}
-    h1{font:700 clamp(52px,7vw,100px)/.95 'Fraunces',serif;letter-spacing:-.03em;margin:22px 0 22px}
-    .intro{color:#b3bdb9;max-width:380px;line-height:1.7;font-size:16px}
-    .actions{display:flex;gap:14px;margin-top:32px;align-items:center;flex-wrap:wrap}
-    .primary{background:var(--red);color:#fff;border:0;padding:15px 24px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;transition:.25s;display:inline-block}
-    .primary:hover{background:#f04452;transform:translateY(-2px)}
-    .secondary{border:1px solid var(--line);padding:14px 22px;border-radius:999px;font-size:14px;color:#ddd}
-    .secondary:hover{border-color:var(--red);color:#fff}
-    .stage{position:relative;z-index:1}#model3d{width:100%;height:min(62vh,600px);min-height:400px;border:0;display:block;border-radius:18px}
-    .credit{margin:10px 0 0;font-size:13px;line-height:1.45;color:#8e9c97}.credit a{text-decoration:underline;text-underline-offset:2px}.credit a:hover{color:var(--white)}
-    .drag-hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:13px;color:#7f8f89;white-space:nowrap;pointer-events:none}
-    .model-tag{position:absolute;right:3%;top:9%;font:500 13px 'Fraunces',serif;color:#8d9b96;writing-mode:vertical-rl}
+    /* Ciemna zieleń + polska czerwień. Jedna kolumna na telefonie, dwie od 900px. */
+    :root{--bg:#0d1a17;--panel:#132620;--ink:#f3eee4;--soft:#c6cfcb;--muted:#9aa8a3;--red:#e0313f;--red-dark:#b81f2c;--line:rgba(243,238,228,.14);--focus:#ffd25a;--r:18px;--pad:clamp(20px,5vw,72px)}
+    *,*::before,*::after{box-sizing:border-box;min-width:0}
+    html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    button{font:inherit;color:inherit}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+    .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--focus);color:#111;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+    .skip:focus{top:12px}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+    .kicker{font-size:14px;color:#ff6b75;font-weight:700;letter-spacing:.01em;margin:0}
+    h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;text-wrap:balance;margin:0}
+    .tbd{color:var(--muted);font-style:italic;font-weight:500}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+    .btn-line{border-color:var(--line);color:var(--ink)}.btn-line:hover{border-color:var(--ink)}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
-  <header>
-    <a class="logo" href="#">Syrena<span>.</span></a>
-    <nav><a href="#historia">Historia</a><a href="#auto">Szczegóły</a><a href="#pytania">Pytania</a><a href="#kontakt">Kontakt</a></nav>
-    <div class="nav-right"><span><i class="flag"></i>Polski</span></div>
+  <a class="skip" href="#main">Przejdź do treści</a>
+
+  <style>
+    .top{position:sticky;top:0;z-index:50;background:rgba(13,26,23,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+    .logo{font:700 26px 'Fraunces',Georgia,serif;text-decoration:none}.logo span{color:var(--red)}
+    .menu{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+    .menu a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--soft);font-size:15px}
+    .menu a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+    .menu .btn{color:#fff;padding:10px 20px;min-height:44px;margin-left:8px}
+    .burger{display:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:none;cursor:pointer;align-items:center;justify-content:center}
+    .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .2s}
+    .burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-6px}.burger span::after{top:6px}
+    .burger[aria-expanded=true] span{background:transparent}.burger[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+    @media(max-width:760px){
+      .burger{display:inline-flex}
+      .menu{position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:2px;padding:10px var(--pad) 20px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+      .menu.open{display:flex}
+      .menu a{padding:14px 12px;font-size:18px;border-radius:12px}
+      .menu .btn{margin:8px 0 0}
+    }
+  </style>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#main" aria-label="Syrena 104 — początek strony">Syrena<span aria-hidden="true">.</span></a>
+      <nav aria-label="Menu główne">
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span class="sr">Menu</span></button>
+        <ul class="menu" id="menu">
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="#zdjecia">Zdjęcia</a></li>
+          <li><a href="#dane">Dane</a></li>
+          <li><a href="#pytania">Pytania</a></li>
+          <li><a class="btn btn-red" href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="copy">
-        <div class="kicker">Na sprzedaż · auto w Polsce</div>
-        <h1>Syrena 104.<br>Z historią.</h1>
-        <p class="intro">Ta Syrenka to rodzinna pamiątka. Odziedziczyłem ją, wyczyściłem i teraz szukam nowego właściciela, który będzie o nią dbał.</p>
-        <div class="price"><span class="tbd">Cena wkrótce</span> <small>zł</small></div>
-        <div class="actions"><a class="primary" href="#kontakt">Skontaktuj się</a><a class="secondary" href="#auto">Zobacz szczegóły</a></div>
-      </div>
-      <div class="stage" id="stage">
-        <iframe id="model3d" title="Model 3D Syreny 105" src="" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
-        <p class="credit">Model poglądowy: <a href="https://sketchfab.com/3d-models/syrena-105-passenger-car-5c62bd8d09594da7bbad81944329203a" target="_blank" rel="noopener">Syrena 105</a> (to samo nadwozie), skan: <a href="https://sketchfab.com/mitkrakow" target="_blank" rel="noopener">Muzeum Inżynierii i Techniki w Krakowie</a>, licencja <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Sprzedawany egzemplarz jest biały — zobacz zdjęcia.</p>
-      </div>
-    </section>
-
+  <main id="main" tabindex="-1">
     <style>
-      .price{font:700 clamp(30px,3.4vw,42px) 'Fraunces',serif;margin-top:24px}.price small{font:500 14px 'DM Sans';color:var(--muted);margin-left:6px}
-      .tbd{color:#7f8d88;font-style:italic;font-weight:500}
-      .spec-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 6vw}
-      .spec{padding:25px 20px 25px 0;border-right:1px solid var(--line)}.spec:not(:first-child){padding-left:28px}.spec:last-child{border:0}
-      .spec strong{font:700 clamp(26px,3vw,40px) 'Fraunces',serif;white-space:nowrap}.spec strong small{font-size:17px;font-weight:500}.spec span{display:block;color:#8e9c97;font-size:13px;margin-top:6px}
-      .spec .tbd{font-size:clamp(20px,2.2vw,28px)}
+      .hero{position:relative;overflow:hidden}
+      .hero::before{content:"";position:absolute;inset:auto -10% -30% 30%;height:90%;background:radial-gradient(closest-side,rgba(224,49,63,.16),transparent);pointer-events:none}
+      .hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,80px)}
+      .hero h1{font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.02em;margin:16px 0 20px}
+      .intro{color:var(--soft);max-width:42ch;margin:0}
+      .price{display:flex;align-items:baseline;gap:8px;margin:24px 0 0;font:700 clamp(28px,3vw,38px) 'Fraunces',Georgia,serif}
+      .price small{font:500 15px 'DM Sans',sans-serif;color:var(--muted)}
+      .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+      .stage{position:relative;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:#0a1512}
+      .stage img{width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+      .stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s;touch-action:pan-y;cursor:grab}
+      .stage.is-3d canvas{opacity:1}.stage.is-3d img{opacity:0}
+      .stage.is-3d{background:radial-gradient(70% 60% at 50% 60%,#1d342d,#0a1512)}
+      .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;color:#e6ebe9;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+      .stage.is-3d .hint{opacity:1}
+      .credit{margin:10px 0 0;font-size:13px;color:var(--muted);display:none}
+      .credit a{text-underline-offset:2px}
+      .stage.is-3d + .credit{display:block}
+      @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{aspect-ratio:4/3}}
     </style>
-    <section class="spec-strip" id="dane">
-      <div class="spec"><strong class="tbd">wkrótce</strong><span>Rok produkcji</span></div>
-      <div class="spec"><strong class="tbd">wkrótce</strong><span>Przebieg</span></div>
-      <div class="spec"><strong>842<small> cm³</small></strong><span>Silnik dwusuwowy</span></div>
-      <div class="spec"><strong>Polska</strong><span>Lokalizacja auta</span></div>
+    <section class="hero" aria-labelledby="tytul">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Na sprzedaż · auto w Polsce</p>
+          <h1 id="tytul">Syrena 104. Z&nbsp;historią.</h1>
+          <p class="intro">Ta Syrenka to rodzinna pamiątka. Odziedziczyłem ją, wyczyściłem i teraz szukam nowego właściciela, który będzie o nią dbał.</p>
+          <p class="price"><span class="tbd">Cena wkrótce</span> <small>zł</small></p>
+          <div class="actions">
+            <a class="btn btn-red" href="#kontakt">Zapytaj o auto</a>
+            <a class="btn btn-line" href="#zdjecia">Zobacz zdjęcia</a>
+          </div>
+        </div>
+        <div>
+          <div class="stage" id="stage">
+            <img src="img/voor-rechts-800.jpg" srcset="img/voor-rechts-800.jpg 800w, img/voor-rechts.jpg 1600w" sizes="(max-width: 900px) 100vw, 60vw" alt="Biała Syrena 104 z przodu, od prawej strony" width="1600" height="901" fetchpriority="high">
+            <p class="hint" aria-hidden="true">↔ Przeciągnij, aby obrócić</p>
+          </div>
+          <p class="credit">Model 3D na podstawie skanu <a href="https://sketchfab.com/3d-models/syrena-105-passenger-car-5c62bd8d09594da7bbad81944329203a" rel="noopener" target="_blank">Syreny 105</a> z <a href="https://sketchfab.com/mitkrakow" rel="noopener" target="_blank">Muzeum Inżynierii i Techniki w Krakowie</a>, licencja <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>. Kolor zmieniony, aby odpowiadał sprzedawanemu egzemplarzowi.</p>
+        </div>
+      </div>
     </section>
 
     <style>
-      .section{padding:110px 6vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
-      .section h2{font:700 clamp(38px,5.5vw,62px)/1.02 'Fraunces',serif;letter-spacing:-.025em;margin:14px 0 0;max-width:620px}
-      .section-head p{max-width:340px;color:#a0ada8;font-size:16px;line-height:1.7;margin:0}
+      .facts{border-block:1px solid var(--line)}
+      .facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+      .facts div{padding:22px 0 22px 24px;border-left:1px solid var(--line)}.facts div:first-child{border-left:0;padding-left:0}
+      .facts dt{font-size:14px;color:var(--muted)}
+      .facts dd{margin:4px 0 0;font:700 clamp(24px,2.6vw,34px) 'Fraunces',Georgia,serif;white-space:nowrap}
+      .facts dd small{font-size:16px;font-weight:600}
+      .facts dd.tbd{font-size:clamp(20px,2vw,26px)}
+      @media(max-width:700px){.facts dl{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+    </style>
+    <section class="facts" aria-label="Najważniejsze dane">
+      <div class="wrap">
+        <dl>
+          <div><dt>Rok produkcji</dt><dd class="tbd">wkrótce</dd></div>
+          <div><dt>Przebieg</dt><dd class="tbd">wkrótce</dd></div>
+          <div><dt>Silnik dwusuwowy</dt><dd>842 <small>cm³</small></dd></div>
+          <div><dt>Lokalizacja</dt><dd>Polska</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <style>
+      .section{padding-block:clamp(64px,9vw,120px)}
+      .head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap;margin-bottom:36px}
+      .head h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.015em;margin-top:10px;max-width:16ch}
+      .head p{max-width:44ch;color:var(--soft);margin:0}
+      .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px)}
+      .card h3{font-size:24px;margin-bottom:14px}
+      .card p{color:var(--soft);margin:0 0 14px;max-width:60ch}
       .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
-      .card{background:linear-gradient(145deg,#183029,#0f1d19);border:1px solid var(--line);border-radius:22px;padding:34px}
-      .card h3{font:700 26px 'Fraunces',serif;margin:0 0 18px}.card p{color:#c3cbc8;line-height:1.7;margin:0 0 14px}
-      table{width:100%;border-collapse:collapse;font-size:15px}td{padding:12px 0;border-top:1px solid var(--line)}td:first-child{color:var(--muted)}td:last-child{text-align:right}
-      .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-      .shot{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.shot:hover img{transform:scale(1.04)}
-      .ph{aspect-ratio:4/3;border-radius:16px;border:1px dashed rgba(243,238,228,.25);display:grid;place-items:center;color:#7f8d88;font-size:14px;text-align:center;padding:10px}
-      .faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary:after{content:"+";color:var(--red);font-size:22px}.faq details[open] summary:after{content:"–"}.faq details p{color:#b3bdb9;line-height:1.7;margin:12px 0 0;max-width:680px}
-      .faq details:last-child{border-bottom:1px solid var(--line)}
+      table{width:100%;border-collapse:collapse;font-size:16px}
+      th,td{padding:12px 0;border-top:1px solid var(--line);text-align:left;font-weight:400;vertical-align:top}
+      th{color:var(--muted);padding-right:16px;width:45%}
+      td{text-align:right}
+      tr:first-child th,tr:first-child td{border-top:0}
+      @media(max-width:860px){.grid2{grid-template-columns:1fr}}
     </style>
-    <section class="section" id="historia">
-      <div class="section-head">
-        <div><div class="kicker">Historia</div><h2>Z rodziny — dla nowego pasjonata.</h2></div>
-        <p>Syrena była polskim samochodem dla każdego, budowanym przez FSO na warszawskim Żeraniu. Ten egzemplarz czeka teraz w Polsce na nowego właściciela.</p>
+    <section class="section" id="historia" aria-labelledby="h-historia">
+      <div class="wrap">
+        <div class="head">
+          <div><p class="kicker">Historia</p><h2 id="h-historia">Z rodziny — dla nowego pasjonata.</h2></div>
+          <p>Syrena była polskim samochodem dla każdego, budowanym przez FSO na warszawskim Żeraniu. Ten egzemplarz czeka teraz w Polsce na nowego właściciela.</p>
+        </div>
+        <div class="grid2">
+          <article class="card">
+            <h3>O tym aucie</h3>
+            <p>Mieszkam w Holandii, a tę Syrenę 104 odziedziczyłem w Polsce. Dokładnie ją wyczyściłem, ale sam nie mam na nią ani miejsca, ani czasu. Dlatego szukam kogoś, kto znów będzie się nią cieszył.</p>
+            <p class="tbd">Tutaj pojawi się historia auta: do kogo należało, gdzie jeździło i co czyni je wyjątkowym.</p>
+          </article>
+          <article class="card" id="dane" aria-labelledby="h-dane">
+            <h3 id="h-dane">Dane techniczne</h3>
+            <table>
+              <tr><th scope="row">Model</th><td>Syrena 104</td></tr>
+              <tr><th scope="row">Rok produkcji</th><td class="tbd">wkrótce</td></tr>
+              <tr><th scope="row">Kolor</th><td>Biały, czerwone wnętrze</td></tr>
+              <tr><th scope="row">Przebieg</th><td class="tbd">wkrótce</td></tr>
+              <tr><th scope="row">Silnik</th><td>842 cm³, dwusuw</td></tr>
+              <tr><th scope="row">Stan</th><td>Wyczyszczona</td></tr>
+              <tr><th scope="row">Dokumenty</th><td class="tbd">wkrótce</td></tr>
+              <tr><th scope="row">Lokalizacja</th><td class="tbd">miejscowość wkrótce</td></tr>
+            </table>
+          </article>
+        </div>
       </div>
-      <div class="grid2" id="auto">
-        <article class="card"><h3>O tym aucie</h3>
-          <p>Mieszkam w Holandii, a tę Syrenę 104 odziedziczyłem w Polsce. Dokładnie ją wyczyściłem, ale sam nie mam na nią ani miejsca, ani czasu. Dlatego szukam kogoś, kto znów będzie się nią cieszył.</p>
-          <p class="tbd">Tutaj pojawi się historia auta: do kogo należało, gdzie jeździło i co czyni je wyjątkowym.</p>
-        </article>
-        <article class="card"><h3>Dane</h3>
-          <table>
-            <tr><td>Model</td><td>Syrena 104</td></tr>
-            <tr><td>Rok produkcji</td><td class="tbd">wkrótce</td></tr>
-            <tr><td>Kolor</td><td>Biały, czerwone wnętrze</td></tr>
-            <tr><td>Przebieg</td><td class="tbd">wkrótce</td></tr>
-            <tr><td>Silnik</td><td>842 cm³, dwusuw</td></tr>
-            <tr><td>Stan</td><td>Wyczyszczona</td></tr>
-            <tr><td>Dokumenty</td><td class="tbd">wkrótce</td></tr>
-            <tr><td>Lokalizacja</td><td class="tbd">miejscowość wkrótce</td></tr>
-          </table>
-        </article>
-      </div>
-      <div class="gallery" aria-label="Zdjęcia auta">
-        <a class="shot" href="img/voor-links.jpg"><img src="img/voor-links.jpg" alt="Biała Syrena 104 z przodu, od lewej strony" loading="lazy" width="1600" height="901"></a>
-        <a class="shot" href="img/voor-rechts.jpg"><img src="img/voor-rechts.jpg" alt="Biała Syrena 104 z przodu, od prawej strony" loading="lazy" width="1600" height="901"></a>
-        <a class="shot" href="img/achter.jpg"><img src="img/achter.jpg" alt="Biała Syrena 104 od tyłu" loading="lazy" width="1600" height="901"></a>
-        <div class="ph">Wnętrze</div><div class="ph">Silnik</div><div class="ph">Deska rozdzielcza i licznik</div>
-      </div>
-    </section>
-
-    <section class="section faq" id="pytania" style="padding-top:0">
-      <div class="section-head">
-        <div><div class="kicker">Dobrze wiedzieć</div><h2>Najczęstsze pytania.</h2></div>
-        <p>Właściciel mieszka w Holandii, ale auto stoi w Polsce. Oto odpowiedzi na pytania, które kupujący zadają najczęściej.</p>
-      </div>
-      <details><summary>Czy mogę obejrzeć auto?</summary><p>Tak, oględziny w Polsce są możliwe po wcześniejszym umówieniu. Napisz, a ustalimy dogodny termin.</p></details>
-      <details><summary>Jak wygląda zakup, skoro właściciel mieszka w Holandii?</summary><p>Oględziny i przekazanie auta odbywają się w Polsce. Szczegóły ustalimy indywidualnie.</p></details>
-      <details><summary>Czy auto ma dokumenty?</summary><p class="tbd">Informacje o dokumentach i rejestracji pojawią się wkrótce.</p></details>
     </section>
 
     <style>
-      .cta{margin:0 6vw 80px;padding:60px;background:var(--red);color:#fff;border-radius:28px;display:flex;justify-content:space-between;align-items:center;gap:30px}.cta h2{font:700 clamp(32px,5vw,54px)/1 'Fraunces',serif;margin:0 0 14px;max-width:600px}.cta p{margin:0;font-size:16px;opacity:.9;max-width:460px}.cta .primary{background:#fff;color:#7a1219}
-      .cta .mail{display:block;margin-top:10px;font-size:14px;opacity:.85}
-      footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#7f8d88;font-size:13px;border-top:1px solid var(--line)}
-      @media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:55px}#model3d{height:52vh;min-height:330px}.spec-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.spec:nth-child(2){border-right:0}.spec:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.spec:nth-child(4){border-top:1px solid var(--line)}.section{padding:80px 6vw}.section-head{display:block}.section-head p{margin-top:20px}.grid2{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{padding:40px 28px;display:block}.cta .primary{margin-top:26px}}
-      @media(max-width:480px){header{height:70px;padding:0 5vw}.hero{padding:44px 5vw 20px}#model3d{height:360px;min-height:0}.spec-strip{margin:0 5vw}.spec{padding:20px 10px 20px 0}.spec:not(:first-child){padding-left:15px}.spec:nth-child(3){padding-left:0}.section{padding:70px 5vw}.card{padding:24px}.cta{margin:0 5vw 55px}footer{padding:25px 5vw}}
+      .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+      .gallery li:first-child{grid-column:span 2;grid-row:span 2}
+      .shot{display:block;width:100%;height:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0a1512;cursor:zoom-in}
+      .shot img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+      .shot:hover img{transform:scale(1.03)}
+      .ph{height:100%;min-height:120px;aspect-ratio:16/9;border-radius:14px;border:1px dashed rgba(243,238,228,.28);display:grid;place-items:center;color:var(--muted);font-size:15px;text-align:center;padding:10px}
+      @media(max-width:700px){.gallery{grid-template-columns:1fr 1fr}.gallery li:first-child{grid-column:1/-1;grid-row:auto}}
+      dialog.lb{width:min(1200px,100vw);max-width:100vw;max-height:100dvh;margin:auto;padding:0;border:0;background:transparent;color:var(--ink)}
+      dialog.lb::backdrop{background:rgba(4,8,7,.92)}
+      .lb figure{margin:0;display:grid;gap:10px;padding:56px 12px 16px}
+      .lb img{max-height:calc(100dvh - 140px);width:auto;margin:auto;border-radius:10px}
+      .lb figcaption{text-align:center;color:var(--soft);font-size:15px}
+      .lb-btn{position:fixed;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(13,26,23,.85);cursor:pointer;font-size:22px;display:grid;place-items:center}
+      .lb-btn:hover{background:var(--panel)}
+      .lb-close{top:12px;right:12px}.lb-prev{left:12px;top:50%;transform:translateY(-50%)}.lb-next{right:12px;top:50%;transform:translateY(-50%)}
     </style>
-    <section class="cta" id="kontakt"><div><h2>Zainteresowany tą Syrenką?</h2><p>Zadaj pytanie lub umów się na oględziny w Polsce. Odpowiem najszybciej, jak to możliwe.</p></div><div><a class="primary" href="#kontakt">Dane kontaktowe wkrótce</a><span class="mail">E-mail i WhatsApp zostaną wkrótce dodane.</span></div></section>
-  </main>
-  <footer><span>Sprzedaż prywatna · strona niezwiązana z FSO ani FSM</span><span>Syrena 104</span><span>Zrobione z miłością.</span></footer>
+    <section class="section" id="zdjecia" aria-labelledby="h-zdjecia" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <div><p class="kicker">Zdjęcia</p><h2 id="h-zdjecia">Zobacz ją z każdej strony.</h2></div>
+          <p>Kliknij zdjęcie, aby je powiększyć. Zdjęcia wnętrza, silnika i licznika pojawią się wkrótce.</p>
+        </div>
+        <ul class="gallery">
+          <li><button class="shot" type="button" data-full="img/voor-rechts.jpg"><img src="img/voor-rechts-800.jpg" srcset="img/voor-rechts-800.jpg 800w, img/voor-rechts.jpg 1600w" sizes="(max-width:700px) 100vw, 66vw" alt="Biała Syrena 104 z przodu, od prawej strony" width="1600" height="901" loading="lazy"></button></li>
+          <li><button class="shot" type="button" data-full="img/voor-links.jpg"><img src="img/voor-links-800.jpg" alt="Biała Syrena 104 z przodu, od lewej strony" width="800" height="450" loading="lazy"></button></li>
+          <li><button class="shot" type="button" data-full="img/achter.jpg"><img src="img/achter-800.jpg" alt="Biała Syrena 104 od tyłu, z prawej strony" width="800" height="450" loading="lazy"></button></li>
+          <li><div class="ph">Wnętrze — wkrótce</div></li>
+          <li><div class="ph">Silnik — wkrótce</div></li>
+          <li><div class="ph">Deska rozdzielcza — wkrótce</div></li>
+        </ul>
+      </div>
+      <dialog class="lb" id="lb" aria-label="Powiększone zdjęcie">
+        <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+        <button class="lb-btn lb-prev" type="button" aria-label="Poprzednie zdjęcie">←</button>
+        <button class="lb-btn lb-next" type="button" aria-label="Następne zdjęcie">→</button>
+        <button class="lb-btn lb-close" type="button" aria-label="Zamknij">✕</button>
+      </dialog>
+    </section>
 
-  <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+    <style>
+      .faq{display:grid;gap:0;max-width:820px}
+      .faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+      .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:18px;font-weight:700;min-height:48px}
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:#ff6b75;font-size:20px;font-weight:500}
+      .faq details[open] summary::after{content:"−"}
+      .faq details p{margin:0 0 20px;color:var(--soft);max-width:65ch}
+    </style>
+    <section class="section" id="pytania" aria-labelledby="h-pytania" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <div><p class="kicker">Dobrze wiedzieć</p><h2 id="h-pytania">Najczęstsze pytania.</h2></div>
+          <p>Właściciel mieszka w Holandii, ale auto stoi w Polsce.</p>
+        </div>
+        <div class="faq">
+          <details><summary>Czy mogę obejrzeć auto?</summary><p>Tak, oględziny w Polsce są możliwe po wcześniejszym umówieniu. Napisz, a ustalimy dogodny termin.</p></details>
+          <details><summary>Jak wygląda zakup, skoro właściciel mieszka w Holandii?</summary><p>Oględziny i przekazanie auta odbywają się w Polsce. Szczegóły ustalimy indywidualnie.</p></details>
+          <details><summary>Czy auto ma dokumenty?</summary><p class="tbd">Informacje o dokumentach i rejestracji pojawią się wkrótce.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .cta{background:var(--red);color:#fff;border-radius:calc(var(--r) + 8px);padding:clamp(28px,5vw,60px);display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+      .cta h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;max-width:14ch}
+      .cta p{margin:12px 0 0;max-width:44ch}
+      .cta .btn{background:#fff;color:#8f141e}.cta .btn:hover{background:#ffe9eb}
+      .cta .note{display:block;margin-top:10px;font-size:15px}
+      .cta :focus-visible{outline-color:#fff}
+      footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+      footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-block:28px}
+      .dock{display:none}
+      @media(max-width:700px){
+        .dock{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;transition:transform .3s}
+        .dock .btn{flex:1;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+        .dock.hide{transform:translateY(140%)}
+        footer{padding-bottom:84px}
+      }
+    </style>
+    <section class="section" id="kontakt" aria-labelledby="h-kontakt" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta">
+          <div><h2 id="h-kontakt">Zainteresowany tą Syrenką?</h2><p>Zadaj pytanie lub umów się na oględziny w Polsce. Odpowiem najszybciej, jak to możliwe.</p></div>
+          <div><span class="btn" role="note">Dane kontaktowe wkrótce</span><span class="note">E-mail i WhatsApp zostaną wkrótce dodane.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock" id="dock"><a class="btn btn-red" href="#kontakt">Zapytaj o auto</a></div>
+
+  <footer>
+    <div class="wrap"><span>Sprzedaż prywatna · strona niezwiązana z FSO ani FSM</span><span>Syrena 104</span></div>
+  </footer>
+
   <script>
   {
-    const frame = document.getElementById('model3d');
-    const UID = '5c62bd8d09594da7bbad81944329203a';
-    const fallback = () => { frame.src = 'https://sketchfab.com/models/' + UID + '/embed?autostart=1&autospin=0.25&transparent=1&ui_theme=dark&ui_infos=0&dnt=1'; };
-    try {
-      const client = new Sketchfab(frame);
-      client.init(UID, {
-        autostart: 1, preload: 1, transparent: 1, ui_theme: 'dark', ui_infos: 0, ui_hint: 2, dnt: 1,
-        autospin: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.25,
-        success: api => {
-          api.start();
-          api.addEventListener('viewerready', () => {
-            api.getCameraLookAt((err, cam) => {
-              if (err) return;
-              const [px, py, pz] = cam.position, [tx, ty, tz] = cam.target, k = innerWidth < 600 ? 1.75 : 1.35;
-              api.setCameraLookAt([tx + (px - tx) * k, ty + (py - ty) * k, tz + (pz - tz) * k], cam.target, 0);
-            });
-          });
-        },
-        error: fallback
-      });
-    } catch (e) { fallback(); }
+    // Menu mobilne
+    const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+    const setMenu = open => { burger.setAttribute('aria-expanded', open); menu.classList.toggle('open', open); };
+    burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
+
+    // Galeria z powiększeniem (klawiatura: ← → Esc)
+    const shots = [...document.querySelectorAll('.shot')], lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+    let cur = 0, opener = null;
+    const show = i => {
+      cur = (i + shots.length) % shots.length;
+      const img = shots[cur].querySelector('img');
+      lbImg.src = shots[cur].dataset.full; lbImg.alt = img.alt;
+      lbCap.textContent = img.alt + ' (' + (cur + 1) + ' / ' + shots.length + ')';
+    };
+    shots.forEach((b, i) => b.addEventListener('click', () => { opener = b; show(i); lb.showModal(); }));
+    lb.querySelector('.lb-prev').addEventListener('click', () => show(cur - 1));
+    lb.querySelector('.lb-next').addEventListener('click', () => show(cur + 1));
+    lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    lb.addEventListener('close', () => opener && opener.focus());
+    let x0 = null;
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); x0 = null; });
+
+    // Przycisk kontaktu na telefonie chowa się, gdy sekcja kontakt jest widoczna
+    const dock = document.getElementById('dock');
+    new IntersectionObserver(([e]) => dock.classList.toggle('hide', e.isIntersecting)).observe(document.getElementById('kontakt'));
   }
   </script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="viewer.js"></script>
 </body>
 </html>
