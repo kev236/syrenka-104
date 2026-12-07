@@ -26,7 +26,7 @@ async function boot() {
   canvas.setAttribute('aria-hidden', 'true');
   stage.prepend(canvas);
   const small = innerWidth < 700;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small && devicePixelRatio < 2, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -63,20 +63,22 @@ async function boot() {
   const baseDist = L * 1.3;
   let W = 1, H = 1, mobile = false, top = 0, span = 1;
 
-  // Resolutie begrenzen: hoogstens ~1,4 miljoen pixels per frame, en zakt automatisch als frames te traag zijn
-  const MAX_PX = 1.4e6;
-  let quality = 1;
-  function applySize() {
-    const pr = Math.min(devicePixelRatio, Math.sqrt(MAX_PX / (W * H))) * quality;
-    renderer.setPixelRatio(Math.max(0.5, pr));
-    renderer.setSize(W, H, false);
+  // Resolutie: zo scherp als het scherm aankan (tot 2x). Tijdens het scrollen zakt hij alleen als het toestel
+  // het niet bijhoudt, en zodra je stilstaat wordt er één haarscherp beeld getekend.
+  const MAX_PX = (innerWidth < 700 ? 2.6 : 4.2) * 1e6;
+  let quality = 1, sharp = true;
+  function applySize(full) {
+    const pr = Math.min(devicePixelRatio, 2, Math.sqrt(MAX_PX / (W * H))) * (full ? 1 : quality);
+    const want = Math.max(0.5, pr);
+    if (Math.abs(renderer.getPixelRatio() - want) > 0.01 || full === 'force') { renderer.setPixelRatio(want); renderer.setSize(W, H, false); }
+    sharp = !!full || quality >= 1;
   }
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; mobile = W < 700;
     top = scrolly.getBoundingClientRect().top + scrollY;
     span = Math.max(1, scrolly.offsetHeight - innerHeight);
     camera.aspect = W / H;
-    applySize();
+    applySize('force');
     need = true;
   }
 
@@ -85,7 +87,7 @@ async function boot() {
   const targetP = () => Math.min(1, Math.max(0, (scrollY - top) / span));
 
   // Camera volgt de scroll met demping: vloeiend, ook bij een haperend scrollwiel
-  let cur = targetP(), need = true, visible = true, running = false, prev = performance.now(), slow = 0, frames = 0;
+  let cur = targetP(), need = true, visible = true, running = false, prev = performance.now(), slow = 0, fast = 0, frames = 0;
   function place(p) {
     const q = p * (KEYS.length - 1);
     const i = Math.max(0, Math.min(KEYS.length - 2, Math.floor(q))), f = ease(Math.min(1, Math.max(0, q - i)));
@@ -104,16 +106,21 @@ async function boot() {
     const goal = targetP(), diff = goal - cur;
     if (Math.abs(diff) > 0.0004 || need) {
       cur = reduced ? goal : Math.min(1, Math.max(0, cur + diff * Math.min(1, Math.max(0.08, dt / 90))));
-      // Automatisch lagere resolutie als het toestel het niet bijhoudt (pas na de opstartframes,
-      // en vóór het renderen, zodat het canvas nooit leeg in beeld komt)
+      // Tijdens beweging: resolutie omlaag als frames te traag zijn, weer omhoog als het ruim lukt
       frames++;
-      if (frames > 30 && dt > 28 && dt < 200) { if (++slow > 12 && quality > 0.6) { quality -= 0.15; applySize(); slow = 0; } } else slow = Math.max(0, slow - 1);
+      if (frames > 30 && dt < 200) {
+        if (dt > 24) { fast = 0; if (++slow > 6 && quality > 0.5) { quality = Math.max(0.5, quality - 0.15); slow = 0; } }
+        else if (dt < 18) { slow = 0; if (++fast > 45 && quality < 1) { quality = Math.min(1, quality + 0.1); fast = 0; } }
+      }
+      applySize(false);
       place(cur);
       renderer.render(scene, camera);
       need = false;
       requestAnimationFrame(frame);
     } else {
-      running = false; // stil: geen frames meer tot er weer gescrold wordt
+      // Stilstand: één beeld op volle scherpte, daarna geen frames meer tot er weer gescrold wordt
+      if (!sharp) { applySize(true); place(cur); renderer.render(scene, camera); }
+      running = false;
     }
   }
   const start = () => { if (!running && visible) { running = true; prev = performance.now(); requestAnimationFrame(frame); } };
