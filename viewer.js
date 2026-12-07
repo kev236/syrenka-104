@@ -1,6 +1,8 @@
 // Scroll-gestuurde 3D-scène: de camera draait om de Syrena terwijl je door #scrolly scrollt.
 // Laadt Three.js pas na de pagina, rendert alleen als de scène in beeld is.
-const MODEL = 'model/syrena.glb';
+// Desktop krijgt de volledige scan (444k driehoeken, 4K-texturen); telefoon het lichtere model
+const PHONE0 = innerWidth < 700 || matchMedia('(pointer: coarse)').matches;
+const MODEL = PHONE0 ? 'model/syrena.glb' : 'model/syrena-hd.glb';
 const stage = document.getElementById('stage');
 const scrolly = document.getElementById('scrolly');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -108,7 +110,7 @@ async function boot() {
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; mobile = W < 700;
     top = scrolly.getBoundingClientRect().top + scrollY;
-    span = Math.max(1, scrolly.offsetHeight - H); // H = vaste stage-hoogte (svh), niet afhankelijk van de adresbalk
+    span = Math.max(1, (KEYS.length - 1) * H); // alleen de 4 stappen tellen; de uitloop daarna niet
     camera.aspect = W / H;
     applySize('force');
     fitHero();
