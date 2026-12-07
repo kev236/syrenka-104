@@ -66,13 +66,17 @@ async function boot() {
   const target = new THREE.Vector3(0, size.y * s * 0.42, 0);
   controls.target.copy(target);
   camera.position.set(3.2, 1.3, 3.9);
+  const baseDist = camera.position.distanceTo(target);
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = w / h < 1.2 ? 38 : 30;
+    camera.fov = 30;
     camera.updateProjectionMatrix();
+    // Smallere beelden (telefoon): camera verder weg zodat de hele auto in beeld blijft
+    const dist = baseDist * Math.max(1, 1.65 / (w / h));
+    camera.position.sub(controls.target).setLength(dist).add(controls.target);
     needs = true;
   }
 
