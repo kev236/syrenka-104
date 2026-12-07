@@ -15,7 +15,9 @@ const KEYS = [
 const MOBILE_OY = -0.16; // telefoon: tekst bovenin, auto omlaag
 
 async function boot() {
-  try { if (!(await fetch(MODEL, { method: 'HEAD' })).ok) return; } catch { return; }
+  const loader = document.getElementById('loader'), bar = document.getElementById('loadbar');
+  const fail = () => loader && loader.classList.add('gone');
+  try { if (!(await fetch(MODEL, { method: 'HEAD' })).ok) return fail(); } catch { return fail(); }
   const THREE = await import('three');
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
@@ -36,7 +38,10 @@ async function boot() {
   const rim = new THREE.DirectionalLight(0xffc9a0, 0.8); rim.position.set(-4, 3, -5); scene.add(rim);
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 100);
-  const car = (await new GLTFLoader().loadAsync(MODEL)).scene;
+  let gltf;
+  try { gltf = await new GLTFLoader().loadAsync(MODEL, e => { if (e.total && bar) bar.style.width = Math.max(8, Math.round(e.loaded / e.total * 100)) + '%'; }); }
+  catch { return fail(); }
+  const car = gltf.scene;
   const box = new THREE.Box3().setFromObject(car);
   const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
   const s = 4 / Math.max(size.x, size.z);
@@ -125,5 +130,5 @@ async function boot() {
   requestAnimationFrame(() => stage.classList.add('ready'));
 }
 
-const go = () => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 1500 }) : setTimeout(boot, 200));
+const go = () => setTimeout(boot, 50);
 if (document.readyState === 'complete') go(); else addEventListener('load', go);
