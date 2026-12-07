@@ -26,7 +26,7 @@ async function boot() {
   canvas.setAttribute('aria-hidden', 'true');
   stage.prepend(canvas);
   const small = innerWidth < 700;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: Math.min(devicePixelRatio, 1.5) < 1.4, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -63,22 +63,20 @@ async function boot() {
   const baseDist = L * 1.3;
   let W = 1, H = 1, mobile = false, top = 0, span = 1;
 
-  // Resolutie: zo scherp als het scherm aankan (tot 2x). Tijdens het scrollen zakt hij alleen als het toestel
-  // het niet bijhoudt, en zodra je stilstaat wordt er één haarscherp beeld getekend.
-  const MAX_PX = (innerWidth < 700 ? 2.6 : 4.2) * 1e6;
-  let quality = 1, sharp = true;
-  function applySize(full) {
-    const pr = Math.min(devicePixelRatio, 2, Math.sqrt(MAX_PX / (W * H))) * (full ? 1 : quality);
-    const want = Math.max(0.5, pr);
-    if (Math.abs(renderer.getPixelRatio() - want) > 0.01 || full === 'force') { renderer.setPixelRatio(want); renderer.setSize(W, H, false); }
-    sharp = !!full || quality >= 1;
+  // Resolutie afgestemd op 60 fps: hoogstens 1,5x en een vast pixelbudget. Zakt automatisch als een frame
+  // langer duurt dan ~16,7 ms en klimt pas terug als het ruim lukt. Nooit wisselen bij stilstand (dat hapert).
+  const MAX_PX = (innerWidth < 700 ? 1.5 : 2.3) * 1e6;
+  let quality = 1;
+  function applySize(force) {
+    const want = Math.max(0.5, Math.min(devicePixelRatio, 1.5, Math.sqrt(MAX_PX / (W * H))) * quality);
+    if (force || Math.abs(renderer.getPixelRatio() - want) > 0.01) { renderer.setPixelRatio(want); renderer.setSize(W, H, false); }
   }
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; mobile = W < 700;
     top = scrolly.getBoundingClientRect().top + scrollY;
     span = Math.max(1, scrolly.offsetHeight - innerHeight);
     camera.aspect = W / H;
-    applySize('force');
+    applySize(true);
     need = true;
   }
 
@@ -106,21 +104,18 @@ async function boot() {
     const goal = targetP(), diff = goal - cur;
     if (Math.abs(diff) > 0.0004 || need) {
       cur = reduced ? goal : Math.min(1, Math.max(0, cur + diff * Math.min(1, Math.max(0.08, dt / 90))));
-      // Tijdens beweging: resolutie omlaag als frames te traag zijn, weer omhoog als het ruim lukt
+      // 60 fps bewaken: 4 trage frames op rij (> 19 ms) = resolutie omlaag; 120 snelle frames (< 14 ms) = iets omhoog
       frames++;
-      if (frames > 30 && dt < 200) {
-        if (dt > 24) { fast = 0; if (++slow > 6 && quality > 0.5) { quality = Math.max(0.5, quality - 0.15); slow = 0; } }
-        else if (dt < 18) { slow = 0; if (++fast > 45 && quality < 1) { quality = Math.min(1, quality + 0.1); fast = 0; } }
+      if (frames > 20 && dt < 200) {
+        if (dt > 19) { fast = 0; if (++slow >= 4 && quality > 0.5) { quality = Math.max(0.5, quality - 0.12); slow = 0; applySize(); } }
+        else { slow = 0; if (dt < 14 && ++fast > 120 && quality < 1) { quality = Math.min(1, quality + 0.06); fast = 0; applySize(); } }
       }
-      applySize(false);
       place(cur);
       renderer.render(scene, camera);
       need = false;
       requestAnimationFrame(frame);
     } else {
-      // Stilstand: één beeld op volle scherpte, daarna geen frames meer tot er weer gescrold wordt
-      if (!sharp) { applySize(true); place(cur); renderer.render(scene, camera); }
-      running = false;
+      running = false; // stil: geen frames meer tot er weer gescrold wordt
     }
   }
   const start = () => { if (!running && visible) { running = true; prev = performance.now(); requestAnimationFrame(frame); } };
