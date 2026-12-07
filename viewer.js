@@ -65,7 +65,7 @@ async function boot() {
 
   const target = new THREE.Vector3(0, size.y * s * 0.42, 0);
   controls.target.copy(target);
-  camera.position.set(4.6, 1.9, 5.6);
+  camera.position.set(3.2, 1.3, 3.9);
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight;
