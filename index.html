@@ -446,8 +446,16 @@
 
     // Telefon: één vaste tekst bovenin die wisselt per stap, zodat er geen tekst over de auto schuift
     const stageEl = document.getElementById('stage'), VH = () => stageEl.clientHeight || innerHeight;
-    const setWinH = () => document.documentElement.style.setProperty('--winh', innerHeight + 'px');
-    setWinH(); addEventListener('resize', setWinH);
+    // Echte vensterhoogte volgen via een onzichtbaar vast element: werkt ook als er een balk in de browser
+    // verschijnt of verdwijnt zonder gewone resize-melding
+    const probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    let lastH = 0;
+    const setWinH = () => { const hh = probe.clientHeight || innerHeight; if (hh !== lastH) { lastH = hh; document.documentElement.style.setProperty('--winh', hh + 'px'); } };
+    setWinH(); new ResizeObserver(setWinH).observe(probe); addEventListener('resize', setWinH);
+    if (window.visualViewport) visualViewport.addEventListener('resize', setWinH);
     const mcap = document.getElementById('mcap'), scr = document.getElementById('scrolly'), caps = [...document.querySelectorAll('.view .cap')];
     let shown = -1, tick = false;
     const sync = () => {
