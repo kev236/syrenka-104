@@ -118,10 +118,11 @@
       /* Scena 3D przyklejona do ekranu; tekst przewija się nad nią, kamera okrąża auto. */
       .scrolly{position:relative}
       .stage{position:sticky;top:0;height:100svh;overflow:hidden;z-index:0;contain:strict;background:var(--bg)}
-      .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 74%,#2a2218,rgba(23,19,14,0) 72%);pointer-events:none}
+      .glow{position:absolute;inset:0;z-index:0;background:radial-gradient(48% 34% at 50% 68%,#2a2218,rgba(23,19,14,0) 100%);pointer-events:none}
       .steps{margin-top:-100svh;position:relative;z-index:1}
-      .stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease}
-      .loader{position:absolute;left:50%;bottom:22svh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .6s}
+      @media (pointer:fine){.stage{height:100vh}.steps{margin-top:-100vh}.step{min-height:100vh}}
+      .stage canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease}
+      .loader{position:absolute;z-index:2;left:50%;bottom:22svh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .6s}
       .loader i{display:block;width:160px;height:2px;background:var(--line);overflow:hidden}.loader b{display:block;height:100%;width:8%;background:#e0614c;transition:width .3s}
       .stage.ready .loader,.loader.gone{opacity:0;pointer-events:none}
       .stage.ready canvas{opacity:1}
@@ -157,7 +158,7 @@
       .viz{transition:opacity .4s}
       @media(max-width:700px){.next{font-size:16px;font-weight:600}.viz,.facts{display:none}}
       @media(min-width:701px) and (max-width:1100px){.facts,.viz{display:none}}
-      @media(max-width:700px){.mcap{display:block;position:absolute;left:var(--px);right:var(--px);top:88px;z-index:2;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}.mcap.on{opacity:1;transform:none}.mcap .label{color:#e0614c}.mcap h2{font-size:34px;line-height:1;margin:10px 0 8px}.mcap p{margin:0;font-size:15px;color:var(--muted)}.view .in{opacity:0}.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;z-index:1;background:linear-gradient(var(--bg) 30%,transparent);pointer-events:none}.view{align-items:flex-start;padding:88px 0 0}.view .in,.view.r .in{justify-content:flex-start}.cap{opacity:0;transform:translateY(14px)}.cap.on{opacity:1;transform:none}.cap h2{font-size:34px;margin:10px 0 8px}.cap p{font-size:15px}.viz{left:var(--px);right:auto;bottom:12px}}
+      @media(max-width:700px){.mcap{display:block;position:absolute;left:var(--px);right:var(--px);top:88px;z-index:2;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}.mcap.on{opacity:1;transform:none}.mcap .label{color:#e0614c}.mcap h2{font-size:34px;line-height:1;margin:10px 0 8px}.mcap p{margin:0;font-size:15px;color:var(--muted)}.view .in{opacity:0}.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;z-index:2;background:linear-gradient(var(--bg) 30%,transparent);pointer-events:none}.view{align-items:flex-start;padding:88px 0 0}.view .in,.view.r .in{justify-content:flex-start}.cap{opacity:0;transform:translateY(14px)}.cap.on{opacity:1;transform:none}.cap h2{font-size:34px;margin:10px 0 8px}.cap p{font-size:15px}.viz{left:var(--px);right:auto;bottom:12px}}
     </style>
     <section class="scrolly dark" id="scrolly" aria-label="Syrena 104 — wprowadzenie">
       <div class="stage" id="stage">
