@@ -44,6 +44,22 @@ async function boot() {
   try { gltf = await new GLTFLoader().loadAsync(MODEL, e => { if (e.total && bar) bar.style.width = Math.max(8, Math.round(e.loaded / e.total * 100)) + '%'; }); }
   catch { return fail(); }
   const car = gltf.scene;
+  // Kwaliteit: scherpe texturen onder een schuine hoek, en een blanke laklaag (clearcoat) alleen op de carrosserie
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  const lak = await new THREE.TextureLoader().loadAsync('model/lak.webp').catch(() => null);
+  if (lak) { lak.flipY = false; lak.colorSpace = THREE.NoColorSpace; lak.anisotropy = aniso; }
+  car.traverse(o => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    ['map', 'normalMap', 'roughnessMap', 'metalnessMap'].forEach(k => { if (m[k]) m[k].anisotropy = aniso; });
+    if (m.transparent) { m.envMapIntensity = 1.4; return; } // ruiten: iets meer spiegeling
+    const p = new THREE.MeshPhysicalMaterial({
+      map: m.map, normalMap: m.normalMap, normalScale: m.normalScale, roughnessMap: m.roughnessMap, metalnessMap: m.metalnessMap,
+      roughness: m.roughness, metalness: m.metalness, side: THREE.DoubleSide,
+      clearcoat: lak ? 1 : 0, clearcoatMap: lak, clearcoatRoughness: 0.07
+    });
+    o.material = p; m.dispose();
+  });
   const box = new THREE.Box3().setFromObject(car);
   const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
   const s = 4 / Math.max(size.x, size.z);
