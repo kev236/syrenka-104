@@ -29,7 +29,8 @@
     .primary:hover{background:#f04452;transform:translateY(-2px)}
     .secondary{border:1px solid var(--line);padding:14px 22px;border-radius:999px;font-size:14px;color:#ddd}
     .secondary:hover{border-color:var(--red);color:#fff}
-    .stage{height:min(68vh,660px);min-height:420px;position:relative;z-index:1;cursor:grab;touch-action:pan-y}.stage:active{cursor:grabbing}#car3d{width:100%;height:100%;display:block}
+    .stage{position:relative;z-index:1}#model3d{width:100%;height:min(62vh,600px);min-height:400px;border:0;display:block;border-radius:18px}
+    .credit{margin:10px 0 0;font-size:13px;line-height:1.45;color:#8e9c97}.credit a{text-decoration:underline;text-underline-offset:2px}.credit a:hover{color:var(--white)}
     .drag-hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:13px;color:#7f8f89;white-space:nowrap;pointer-events:none}
     .model-tag{position:absolute;right:3%;top:9%;font:500 13px 'Fraunces',serif;color:#8d9b96;writing-mode:vertical-rl}
   </style>
@@ -51,9 +52,9 @@
         <div class="actions"><a class="primary" href="#kontakt">Skontaktuj się</a><a class="secondary" href="#auto">Zobacz szczegóły</a></div>
       </div>
       <div class="stage" id="stage">
-        <canvas id="car3d"></canvas>
-        <div class="model-tag">Syrena 104 — model 3D</div>
-        <div class="drag-hint">↔ Przeciągnij, aby obrócić auto</div>
+        <iframe id="model3d" title="Model 3D Syreny 105" src="https://sketchfab.com/models/5c62bd8d09594da7bbad81944329203a/embed?autostart=1&amp;autospin=0.25&amp;preload=1&amp;transparent=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_hint=2&amp;dnt=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
+        <div class="model-tag">Syrena — model 3D</div>
+        <p class="credit">Model poglądowy: <a href="https://sketchfab.com/3d-models/syrena-105-passenger-car-5c62bd8d09594da7bbad81944329203a" target="_blank" rel="noopener">Syrena 105</a> (to samo nadwozie), skan: <a href="https://sketchfab.com/mitkrakow" target="_blank" rel="noopener">Muzeum Inżynierii i Techniki w Krakowie</a>, licencja <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Sprzedawany egzemplarz jest biały — zobacz zdjęcia.</p>
       </div>
     </section>
 
@@ -131,14 +132,12 @@
       .cta{margin:0 6vw 80px;padding:60px;background:var(--red);color:#fff;border-radius:28px;display:flex;justify-content:space-between;align-items:center;gap:30px}.cta h2{font:700 clamp(32px,5vw,54px)/1 'Fraunces',serif;margin:0 0 14px;max-width:600px}.cta p{margin:0;font-size:16px;opacity:.9;max-width:460px}.cta .primary{background:#fff;color:#7a1219}
       .cta .mail{display:block;margin-top:10px;font-size:14px;opacity:.85}
       footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#7f8d88;font-size:13px;border-top:1px solid var(--line)}
-      @media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:55px}.stage{height:52vh;min-height:330px}.spec-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.spec:nth-child(2){border-right:0}.spec:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.spec:nth-child(4){border-top:1px solid var(--line)}.section{padding:80px 6vw}.section-head{display:block}.section-head p{margin-top:20px}.grid2{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{padding:40px 28px;display:block}.cta .primary{margin-top:26px}}
-      @media(max-width:480px){header{height:70px;padding:0 5vw}.hero{padding:44px 5vw 20px}.stage{height:380px;min-height:0;margin:0 -4vw}.spec-strip{margin:0 5vw}.spec{padding:20px 10px 20px 0}.spec:not(:first-child){padding-left:15px}.spec:nth-child(3){padding-left:0}.section{padding:70px 5vw}.card{padding:24px}.cta{margin:0 5vw 55px}footer{padding:25px 5vw}}
+      @media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:55px}#model3d{height:52vh;min-height:330px}.spec-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.spec:nth-child(2){border-right:0}.spec:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.spec:nth-child(4){border-top:1px solid var(--line)}.section{padding:80px 6vw}.section-head{display:block}.section-head p{margin-top:20px}.grid2{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{padding:40px 28px;display:block}.cta .primary{margin-top:26px}}
+      @media(max-width:480px){header{height:70px;padding:0 5vw}.hero{padding:44px 5vw 20px}#model3d{height:360px;min-height:0}.spec-strip{margin:0 5vw}.spec{padding:20px 10px 20px 0}.spec:not(:first-child){padding-left:15px}.spec:nth-child(3){padding-left:0}.section{padding:70px 5vw}.card{padding:24px}.cta{margin:0 5vw 55px}footer{padding:25px 5vw}}
     </style>
     <section class="cta" id="kontakt"><div><h2>Zainteresowany tą Syrenką?</h2><p>Zadaj pytanie lub umów się na oględziny w Polsce. Odpowiem najszybciej, jak to możliwe.</p></div><div><a class="primary" href="#kontakt">Dane kontaktowe wkrótce</a><span class="mail">E-mail i WhatsApp zostaną wkrótce dodane.</span></div></section>
   </main>
   <footer><span>Sprzedaż prywatna · strona niezwiązana z FSO ani FSM</span><span>Syrena 104</span><span>Zrobione z miłością.</span></footer>
 
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="car.js"></script>
 </body>
 </html>
