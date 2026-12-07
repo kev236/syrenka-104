@@ -433,11 +433,11 @@
     // met een langzame, vloeiende overgang; daarbuiten scrolt het wiel zacht en kalm.
     if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.style.scrollBehavior = 'auto';
-      const STEP_MS = 1500, MAX_TICK = 140, EASE = 0.075;
+      const STEP_MS = 2300, MAX_TICK = 140, EASE = 0.075;
       let target = scrollY, pos = scrollY, mode = null, tween = null, acc = 0, accT;
       const maxY = () => document.documentElement.scrollHeight - innerHeight;
       const clampY = y => Math.max(0, Math.min(maxY(), y));
-      const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const inOut = t => -(Math.cos(Math.PI * t) - 1) / 2;
       const tick = now => {
         if (mode === 'tween') {
           const t = Math.min(1, (now - tween.t0) / tween.ms);

@@ -94,8 +94,11 @@ async function boot() {
     const q = p * (KEYS.length - 1);
     const i = Math.max(0, Math.min(KEYS.length - 2, Math.floor(q)));
     // Rustmoment: rond elke stap (waar de tekst staat) blijft de camera even stil
-    const HOLD = 0.2, raw = Math.min(1, Math.max(0, q - i));
-    const f = ease(Math.min(1, Math.max(0, (raw - HOLD) / (1 - 2 * HOLD))));
+    // Desktop: de scrollovergang is al vloeiend versneld/vertraagd, dus hier een lineaire draai met een kort rustmoment
+    // (geen dubbele versnelling = geen snelle zwiep halverwege). Telefoon: zoals het was.
+    const HOLD = PHONE ? 0.2 : 0.05, raw = Math.min(1, Math.max(0, q - i));
+    const lin = Math.min(1, Math.max(0, (raw - HOLD) / (1 - 2 * HOLD)));
+    const f = PHONE ? ease(lin) : lin;
     const a = KEYS[i], b = KEYS[i + 1];
     const az = lerp(a.az, b.az, f), el = lerp(a.el, b.el, f);
     const d = lerp(a.d, b.d, f) * baseDist * Math.max(1, (mobile ? 1.45 : 1.75) / camera.aspect);
