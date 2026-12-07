@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syrena 104 te koop</title>
+  <meta name="description" content="Te koop: een geërfde Syrena 104, schoongemaakt en klaar voor een nieuwe eigenaar. De auto staat in Polen." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0d1a17;--panel:#13241f;--muted:#93a39d;--white:#f3eee4;--red:#e0313f;--line:rgba(243,238,228,.13)}
+    *{box-sizing:border-box;min-width:0} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:clip}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    header{height:82px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10}
+    .logo{font:700 26px 'Fraunces',serif;letter-spacing:.02em}.logo span{color:var(--red)}
+    nav{display:flex;gap:38px;color:#b7c1bd;font-size:14px}
+    nav a:hover{color:var(--red)} .nav-right{display:flex;align-items:center;gap:18px;font-size:13px}
+    .flag{display:inline-block;width:22px;height:14px;background:linear-gradient(#fff 50%,var(--red) 50%);border-radius:2px;vertical-align:-2px;margin-right:6px}
+    .hero{min-height:calc(100vh - 82px);position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);align-items:center;padding:6vh 6vw 5vh;overflow:hidden}
+    .hero:before{content:"";position:absolute;width:60vw;height:60vw;max-width:850px;max-height:850px;border-radius:50%;background:radial-gradient(circle,rgba(224,49,63,.13),rgba(224,49,63,0) 68%);right:4%;top:4%;pointer-events:none}
+    .copy{position:relative;z-index:2}.kicker{font-size:14px;color:var(--red);font-weight:700}
+    h1{font:700 clamp(52px,7vw,100px)/.95 'Fraunces',serif;letter-spacing:-.03em;margin:22px 0 22px}
+    .intro{color:#b3bdb9;max-width:380px;line-height:1.7;font-size:16px}
+    .actions{display:flex;gap:14px;margin-top:32px;align-items:center;flex-wrap:wrap}
+    .primary{background:var(--red);color:#fff;border:0;padding:15px 24px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;transition:.25s;display:inline-block}
+    .primary:hover{background:#f04452;transform:translateY(-2px)}
+    .secondary{border:1px solid var(--line);padding:14px 22px;border-radius:999px;font-size:14px;color:#ddd}
+    .secondary:hover{border-color:var(--red);color:#fff}
+    .stage{height:min(68vh,660px);min-height:420px;position:relative;z-index:1;cursor:grab;touch-action:pan-y}.stage:active{cursor:grabbing}#car3d{width:100%;height:100%;display:block}
+    .drag-hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-size:13px;color:#7f8f89;white-space:nowrap;pointer-events:none}
+    .model-tag{position:absolute;right:3%;top:9%;font:500 13px 'Fraunces',serif;color:#8d9b96;writing-mode:vertical-rl}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#">Syrena<span>.</span></a>
+    <nav><a href="#verhaal">Verhaal</a><a href="#auto">Details</a><a href="#vragen">Vragen</a><a href="#contact">Contact</a></nav>
+    <div class="nav-right"><span><i class="flag"></i>PL / NL</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="copy">
+        <div class="kicker">Te koop · staat in Polen</div>
+        <h1>Syrena 104.<br>Met een verhaal.</h1>
+        <p class="intro">Deze Syrenka is een familiestuk. Ik heb hem geërfd, schoongemaakt en zoek nu een nieuwe eigenaar die hem net zo koestert.</p>
+        <div class="price"><span class="tbd">Prijs volgt</span> <small>vraagprijs</small></div>
+        <div class="actions"><a class="primary" href="#contact">Neem contact op</a><a class="secondary" href="#auto">Bekijk de details</a></div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="car3d"></canvas>
+        <div class="model-tag">Syrena 104 — 3D-impressie</div>
+        <div class="drag-hint">↔ Sleep om de auto te draaien</div>
+      </div>
+    </section>
+
+    <style>
+      .price{font:700 clamp(30px,3.4vw,42px) 'Fraunces',serif;margin-top:24px}.price small{font:500 14px 'DM Sans';color:var(--muted);margin-left:6px}
+      .tbd{color:#7f8d88;font-style:italic;font-weight:500}
+      .spec-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 6vw}
+      .spec{padding:25px 20px 25px 0;border-right:1px solid var(--line)}.spec:not(:first-child){padding-left:28px}.spec:last-child{border:0}
+      .spec strong{font:700 clamp(26px,3vw,40px) 'Fraunces',serif;white-space:nowrap}.spec strong small{font-size:17px;font-weight:500}.spec span{display:block;color:#8e9c97;font-size:13px;margin-top:6px}
+      .spec .tbd{font-size:clamp(20px,2.2vw,28px)}
+    </style>
+    <section class="spec-strip" id="kerngegevens">
+      <div class="spec"><strong class="tbd">volgt</strong><span>Bouwjaar</span></div>
+      <div class="spec"><strong class="tbd">volgt</strong><span>Kilometerstand</span></div>
+      <div class="spec"><strong>842<small> cc</small></strong><span>Tweetaktmotor</span></div>
+      <div class="spec"><strong>Polen</strong><span>Locatie auto</span></div>
+    </section>
+
+    <style>
+      .section{padding:110px 6vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+      .section h2{font:700 clamp(38px,5.5vw,62px)/1.02 'Fraunces',serif;letter-spacing:-.025em;margin:14px 0 0;max-width:620px}
+      .section-head p{max-width:340px;color:#a0ada8;font-size:16px;line-height:1.7;margin:0}
+      .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+      .card{background:linear-gradient(145deg,#183029,#0f1d19);border:1px solid var(--line);border-radius:22px;padding:34px}
+      .card h3{font:700 26px 'Fraunces',serif;margin:0 0 18px}.card p{color:#c3cbc8;line-height:1.7;margin:0 0 14px}
+      table{width:100%;border-collapse:collapse;font-size:15px}td{padding:12px 0;border-top:1px solid var(--line)}td:first-child{color:var(--muted)}td:last-child{text-align:right}
+      .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+      .ph{aspect-ratio:4/3;border-radius:16px;border:1px dashed rgba(243,238,228,.25);display:grid;place-items:center;color:#7f8d88;font-size:14px;text-align:center;padding:10px}
+      .faq details{border-top:1px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary:after{content:"+";color:var(--red);font-size:22px}.faq details[open] summary:after{content:"–"}.faq details p{color:#b3bdb9;line-height:1.7;margin:12px 0 0;max-width:680px}
+      .faq details:last-child{border-bottom:1px solid var(--line)}
+    </style>
+    <section class="section" id="verhaal">
+      <div class="section-head">
+        <div><div class="kicker">Het verhaal</div><h2>Van familie, voor een nieuwe liefhebber.</h2></div>
+        <p>De Syrena was de Poolse volksauto, gebouwd door FSO in Warschau. Deze heeft zijn hele leven in Polen gestaan.</p>
+      </div>
+      <div class="grid2" id="auto">
+        <article class="card"><h3>Over deze auto</h3>
+          <p>Ik woon in Nederland en heb deze Syrena 104 in Polen geërfd. Ik heb hem grondig schoongemaakt, maar zelf heb ik er geen plek en tijd voor. Daarom zoek ik iemand die er weer van gaat genieten.</p>
+          <p class="tbd">Hier komt het persoonlijke verhaal van de auto: van wie hij was, waar hij reed en wat hem bijzonder maakt.</p>
+        </article>
+        <article class="card"><h3>Gegevens</h3>
+          <table>
+            <tr><td>Model</td><td>Syrena 104</td></tr>
+            <tr><td>Bouwjaar</td><td class="tbd">volgt</td></tr>
+            <tr><td>Kleur</td><td class="tbd">volgt</td></tr>
+            <tr><td>Kilometerstand</td><td class="tbd">volgt</td></tr>
+            <tr><td>Motor</td><td>842 cc tweetakt</td></tr>
+            <tr><td>Staat</td><td>Schoongemaakt</td></tr>
+            <tr><td>Papieren</td><td class="tbd">volgt</td></tr>
+            <tr><td>Locatie</td><td class="tbd">plaats in Polen volgt</td></tr>
+          </table>
+        </article>
+      </div>
+      <div class="gallery" aria-label="Foto's">
+        <div class="ph">Foto voorkant</div><div class="ph">Foto zijkant</div><div class="ph">Foto achterkant</div>
+        <div class="ph">Interieur</div><div class="ph">Motor</div><div class="ph">Dashboard &amp; teller</div>
+      </div>
+    </section>
+
+    <section class="section faq" id="vragen" style="padding-top:0">
+      <div class="section-head">
+        <div><div class="kicker">Goed om te weten</div><h2>Kopen uit Polen.</h2></div>
+        <p>De auto staat in Polen. Dit zijn de vragen die kopers meestal hebben.</p>
+      </div>
+      <details><summary>Kan ik de auto bekijken?</summary><p>Ja, bezichtiging in Polen kan op afspraak. Neem contact op, dan plannen we samen een moment.</p></details>
+      <details><summary>Hoe komt de auto naar Nederland?</summary><p>Je kunt hem zelf ophalen of een autotransporteur inschakelen. Ik denk graag mee over de beste optie.</p></details>
+      <details><summary>Kan ik hem in Nederland op kenteken zetten?</summary><p>Een auto uit Polen moet in Nederland bij de RDW gekeurd en geregistreerd worden. Kijk op rdw.nl voor de actuele regels voor het importeren van een klassieker.</p></details>
+    </section>
+
+    <style>
+      .cta{margin:0 6vw 80px;padding:60px;background:var(--red);color:#fff;border-radius:28px;display:flex;justify-content:space-between;align-items:center;gap:30px}.cta h2{font:700 clamp(32px,5vw,54px)/1 'Fraunces',serif;margin:0 0 14px;max-width:600px}.cta p{margin:0;font-size:16px;opacity:.9;max-width:460px}.cta .primary{background:#fff;color:#7a1219}
+      .cta .mail{display:block;margin-top:10px;font-size:14px;opacity:.85}
+      footer{padding:30px 6vw;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#7f8d88;font-size:13px;border-top:1px solid var(--line)}
+      @media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:55px}.stage{height:52vh;min-height:330px}.spec-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.spec:nth-child(2){border-right:0}.spec:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.spec:nth-child(4){border-top:1px solid var(--line)}.section{padding:80px 6vw}.section-head{display:block}.section-head p{margin-top:20px}.grid2{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.cta{padding:40px 28px;display:block}.cta .primary{margin-top:26px}}
+      @media(max-width:480px){header{height:70px;padding:0 5vw}.hero{padding:44px 5vw 20px}.stage{height:380px;min-height:0;margin:0 -4vw}.spec-strip{margin:0 5vw}.spec{padding:20px 10px 20px 0}.spec:not(:first-child){padding-left:15px}.spec:nth-child(3){padding-left:0}.section{padding:70px 5vw}.card{padding:24px}.cta{margin:0 5vw 55px}footer{padding:25px 5vw}}
+    </style>
+    <section class="cta" id="contact"><div><h2>Interesse in deze Syrenka?</h2><p>Stel je vraag of plan een bezichtiging in Polen. Ik reageer zo snel mogelijk.</p></div><div><a class="primary" href="#contact">Contactgegevens volgen</a><span class="mail">E-mail en WhatsApp worden binnenkort toegevoegd.</span></div></section>
+  </main>
+  <footer><span>Particuliere verkoop · niet gelieerd aan FSO of FSM</span><span>Syrena 104</span><span>Made with miłość.</span></footer>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+    const canvas=document.querySelector('#car3d'), stage=document.querySelector('#stage');
+    const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(33,1,.1,100); camera.position.set(6.4,3.0,8.4); camera.lookAt(0,.75,0);
+    scene.add(new THREE.HemisphereLight(0xfff4e0,0x14221e,2.1));
+    const key=new THREE.DirectionalLight(0xffffff,3.0); key.position.set(4,8,6); scene.add(key);
+    const rimL=new THREE.DirectionalLight(0xff6b74,1.6); rimL.position.set(-5,3,-4); scene.add(rimL);
+    const fill=new THREE.PointLight(0x9fd0c0,30,18); fill.position.set(0,3,5); scene.add(fill);
+
+    const car=new THREE.Group(); scene.add(car);
+    const paint=new THREE.MeshPhysicalMaterial({color:0xb8262f,metalness:.35,roughness:.3,clearcoat:1,clearcoatRoughness:.1});
+    const roofMat=new THREE.MeshPhysicalMaterial({color:0xf1e9d6,metalness:.2,roughness:.35,clearcoat:1});
+    const chrome=new THREE.MeshStandardMaterial({color:0xe6e9ec,metalness:1,roughness:.12});
+    const glass=new THREE.MeshPhysicalMaterial({color:0x1a2a30,metalness:.3,roughness:.08,transparent:true,opacity:.85});
+    const rubber=new THREE.MeshStandardMaterial({color:0x0a0b0c,roughness:.85});
+    const whitewall=new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.6});
+    const lamp=new THREE.MeshBasicMaterial({color:0xfff6d8});
+    const tail=new THREE.MeshBasicMaterial({color:0xff2a35});
+    const dark=new THREE.MeshStandardMaterial({color:0x121715,roughness:.6});
+
+    function mesh(geo,mat,parent=car,pos=[0,0,0],rot=[0,0,0],scl=[1,1,1]){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.rotation.set(...rot);m.scale.set(...scl);parent.add(m);return m}
+
+    // Rounded body tub
+    mesh(new THREE.CapsuleGeometry(.6,3.0,12,32),paint,car,[0,.8,0],[Math.PI/2,0,0],[1.32,1,.78]);
+    // Bulbous fenders
+    for(const x of [-.74,.74]) for(const z of [-1.2,1.25]) mesh(new THREE.SphereGeometry(1,32,20),paint,car,[x,.78,z],[0,0,0],[.36,.4,.86]);
+    // Rounded hood hump
+    mesh(new THREE.SphereGeometry(1,32,20),paint,car,[0,.98,1.15],[0,0,0],[.7,.26,1.0]);
+    // Greenhouse: glass dome + painted roof cap
+    mesh(new THREE.SphereGeometry(1,40,24),glass,car,[0,1.18,-.25],[0,0,0],[.72,.56,1.08]);
+    mesh(new THREE.SphereGeometry(1,40,24,0,Math.PI*2,0,Math.PI*.3),roofMat,car,[0,1.17,-.25],[0,0,0],[.74,.6,1.12]);
+    // Window pillars
+    for(const s of [-1,1]){
+      mesh(new THREE.BoxGeometry(.05,.5,.08),roofMat,car,[s*.66,1.35,-.25],[0,0,s*.25]);
+      mesh(new THREE.BoxGeometry(.04,.03,2.6),chrome,car,[s*.86,.86,0]); // side chrome strip
+      mesh(new THREE.BoxGeometry(.06,.05,.18),chrome,car,[s*.83,.98,.15]); // door handle
+    }
+    // Chrome bumpers with over-riders
+    for(const z of [2.12,-2.1]){
+      mesh(new THREE.CapsuleGeometry(.07,1.5,8,16),chrome,car,[0,.52,z],[0,0,Math.PI/2]);
+      for(const s of [-1,1]) mesh(new THREE.CapsuleGeometry(.05,.16,6,12),chrome,car,[s*.45,.6,z+(z>0?.03:-.03)]);
+    }
+    // Grille
+    mesh(new THREE.SphereGeometry(1,24,12),dark,car,[0,.75,2.0],[0,0,0],[.34,.13,.08]);
+    for(let i=-3;i<=3;i++) mesh(new THREE.BoxGeometry(.025,.2,.04),chrome,car,[i*.08,.75,2.07]);
+    // Round headlights with chrome rings
+    for(const s of [-1,1]){
+      mesh(new THREE.CylinderGeometry(.14,.14,.06,32),lamp,car,[s*.74,.92,2.06],[Math.PI/2,0,0]);
+      mesh(new THREE.TorusGeometry(.15,.025,10,32),chrome,car,[s*.74,.92,2.08]);
+      mesh(new THREE.SphereGeometry(.06,16,12),lamp,car,[s*.45,.68,2.08]); // fog/indicator
+      mesh(new THREE.SphereGeometry(1,20,14),tail,car,[s*.74,.9,-2.03],[0,0,0],[.08,.12,.05]); // tail lights
+    }
+    // Wheels with whitewalls and hubcaps
+    for(const x of [-.82,.82]) for(const z of [-1.2,1.25]){
+      const w=new THREE.Group(); w.position.set(x,.42,z); car.add(w);
+      mesh(new THREE.CylinderGeometry(.42,.42,.26,40),rubber,w,[0,0,0],[0,0,Math.PI/2]);
+      mesh(new THREE.TorusGeometry(.3,.055,12,40),whitewall,w,[Math.sign(x)*.13,0,0],[0,Math.PI/2,0]);
+      mesh(new THREE.SphereGeometry(1,24,16),chrome,w,[Math.sign(x)*.12,0,0],[0,0,0],[.06,.2,.2]);
+    }
+    // Floor + soft shadow
+    mesh(new THREE.CircleGeometry(4.3,64),new THREE.MeshBasicMaterial({color:0x0a1412,transparent:true,opacity:.8}),scene,[0,.015,0],[-Math.PI/2,0,0]);
+    mesh(new THREE.CircleGeometry(2.6,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.5}),scene,[0,.02,0],[-Math.PI/2,0,0],[1,1.6,1]);
+
+    function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+    const ro=new ResizeObserver(resize); ro.observe(stage); resize();
+
+    let dragging=false,lastX=0,targetY=-.4;
+    stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;stage.setPointerCapture(e.pointerId)});
+    stage.addEventListener('pointerup',()=>dragging=false);
+    stage.addEventListener('pointercancel',()=>dragging=false);
+    stage.addEventListener('pointermove',e=>{if(!dragging)return;targetY+=(e.clientX-lastX)*.009;lastX=e.clientX});
+    const clock=new THREE.Clock();
+    (function animate(){requestAnimationFrame(animate);if(!dragging)targetY+=.002;car.rotation.y+=(targetY-car.rotation.y)*.055;car.position.y=Math.sin(clock.getElapsedTime()*1.1)*.02;renderer.render(scene,camera)})();
+
+  </script>
+</body>
+</html>
