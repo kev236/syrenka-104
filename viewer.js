@@ -24,8 +24,7 @@ async function boot() {
   canvas.setAttribute('aria-hidden', 'true');
   stage.prepend(canvas);
   const small = innerWidth < 700;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small && devicePixelRatio < 2, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -57,42 +56,66 @@ async function boot() {
 
   const target = new THREE.Vector3(0, size.y * s * 0.42, 0);
   const baseDist = L * 1.3;
-  let W = 1, H = 1, mobile = false, dirty = true;
+  let W = 1, H = 1, mobile = false, top = 0, span = 1;
 
+  // Resolutie begrenzen: hoogstens ~1,4 miljoen pixels per frame, en zakt automatisch als frames te traag zijn
+  const MAX_PX = 1.4e6;
+  let quality = 1;
+  function applySize() {
+    const pr = Math.min(devicePixelRatio, Math.sqrt(MAX_PX / (W * H))) * quality;
+    renderer.setPixelRatio(Math.max(0.5, pr));
+    renderer.setSize(W, H, false);
+  }
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; mobile = W < 700;
-    renderer.setSize(W, H, false);
+    top = scrolly.getBoundingClientRect().top + scrollY;
+    span = Math.max(1, scrolly.offsetHeight - innerHeight);
     camera.aspect = W / H;
-    dirty = true;
+    applySize();
+    need = true;
   }
 
   const ease = t => t * t * (3 - 2 * t);
   const lerp = (a, b, t) => a + (b - a) * t;
-  const progress = () => { const r = scrolly.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
+  const targetP = () => Math.min(1, Math.max(0, (scrollY - top) / span));
 
-  let visible = true, running = false, last = -1;
-  const t0 = performance.now();
-  function frame(now) {
-    if (!visible || document.hidden) { running = false; return; }
-    const p = progress() * (KEYS.length - 1);
-    const i = Math.min(KEYS.length - 2, Math.floor(p)), f = ease(p - i);
+  // Camera volgt de scroll met demping: vloeiend, ook bij een haperend scrollwiel
+  let cur = targetP(), need = true, visible = true, running = false, prev = performance.now(), slow = 0;
+  function place(p) {
+    const q = p * (KEYS.length - 1);
+    const i = Math.min(KEYS.length - 2, Math.floor(q)), f = ease(q - i);
     const a = KEYS[i], b = KEYS[i + 1];
-    const idle = reduced ? 0 : Math.sin((now - t0) / 3500) * 0.12 * Math.max(0, 1 - p * 2); // zachte zwaai in de hero
-    const az = lerp(a.az, b.az, f) + idle, el = lerp(a.el, b.el, f);
+    const az = lerp(a.az, b.az, f), el = lerp(a.el, b.el, f);
     const d = lerp(a.d, b.d, f) * baseDist * Math.max(1, (mobile ? 1.45 : 1.75) / camera.aspect);
     camera.position.set(Math.sin(az) * Math.cos(el) * d, target.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
     camera.lookAt(target);
     const ox = mobile ? 0 : lerp(a.ox, b.ox, f);
     const oy = mobile ? (i === 0 ? lerp(a.oy * 0.7, MOBILE_OY, f) : MOBILE_OY) : lerp(a.oy, b.oy, f);
     camera.setViewOffset(W, H, -ox * W, oy * H, W, H);
-    if (dirty || p !== last || idle) { renderer.render(scene, camera); dirty = false; last = p; }
-    requestAnimationFrame(frame);
   }
-  const start = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  function frame(now) {
+    if (!visible || document.hidden) { running = false; return; }
+    const dt = now - prev; prev = now;
+    const goal = targetP(), diff = goal - cur;
+    if (Math.abs(diff) > 0.0004 || need) {
+      cur = reduced ? goal : cur + diff * Math.min(1, dt / 90);
+      place(cur);
+      renderer.render(scene, camera);
+      need = false;
+      // Automatisch lagere resolutie als het toestel het niet bijhoudt
+      if (dt > 28 && dt < 200) { if (++slow > 8 && quality > 0.6) { quality -= 0.15; applySize(); slow = 0; } } else slow = Math.max(0, slow - 1);
+      requestAnimationFrame(frame);
+    } else {
+      running = false; // stil: geen frames meer tot er weer gescrold wordt
+    }
+  }
+  const start = () => { if (!running && visible) { running = true; prev = performance.now(); requestAnimationFrame(frame); } };
 
-  new ResizeObserver(resize).observe(stage);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { rootMargin: '100px' }).observe(scrolly);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+  addEventListener('scroll', start, { passive: true });
+  new ResizeObserver(() => { resize(); start(); }).observe(stage);
+  addEventListener('load', resize);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { need = true; start(); } }, { rootMargin: '100px' }).observe(scrolly);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { need = true; start(); } });
   resize();
   start();
   requestAnimationFrame(() => stage.classList.add('ready'));
