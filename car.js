@@ -153,7 +153,7 @@ add(cabinGeo, [paint, glass]);
 add(new THREE.BoxGeometry(1.15, 0.3, 0.12), seatMat, [0, 1.08, -0.28], [-0.2, 0, 0]);
 add(new THREE.BoxGeometry(1.15, 0.12, 0.42), seatMat, [0, 0.96, -0.05]);
 add(new THREE.BoxGeometry(1.1, 0.28, 0.12), seatMat, [0, 1.08, -0.98], [-0.25, 0, 0]);
-add(new THREE.BoxGeometry(1.2, 0.12, 0.25), darkMat, [0, 1.03, 0.5]);
+add(new THREE.BoxGeometry(1.2, 0.1, 0.22), darkMat, [0, 0.95, 0.45]);
 add(new THREE.TorusGeometry(0.16, 0.012, 8, 40), rubber, [0.3, 1.13, 0.3], [-0.55, 0, 0]);
 
 // ---------- Voorkant ----------
@@ -181,10 +181,10 @@ const grilleTex = canvasTex(512, 200, (g, w, h) => {
   for (let y = 0; y < h; y += 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
 });
 const gz = zFront(0, 0.6);
-add(new THREE.BoxGeometry(0.64, 0.27, 0.12), darkMat, [0, 0.6, gz - 0.07]);
+add(new THREE.BoxGeometry(0.64, 0.27, 0.06), darkMat, [0, 0.6, gz + 0.028]);
 add(new THREE.PlaneGeometry(0.58, 0.22), new THREE.MeshStandardMaterial({ map: grilleTex, roughness: 0.6, metalness: 0.3 }), [0, 0.6, gz - 0.005]);
 // Embleem op de motorkap
-add(new THREE.TorusGeometry(0.035, 0.008, 8, 24), chrome, [0, top(1.72) - hoodDip(1.72) + 0.005, 1.72], [-1.2, 0, 0]);
+add(new THREE.CylinderGeometry(0.04, 0.04, 0.012, 24), chrome, [0, top(1.8) - hoodDip(1.8) - 0.005, 1.8], [0.9, 0, 0]);
 
 // ---------- Bumpers en sierlijsten (chroom) ----------
 function bumper(front) {
