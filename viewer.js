@@ -12,7 +12,7 @@ const KEYS = [
   { az: 1.57, el: 0.06, d: 1.30, ox: -0.14, oy: 0.08 },  // profil (tekst rechts)
   { az: 2.62, el: 0.20, d: 1.12, ox: 0.12,  oy: 0.06 },  // tył (tekst links)
 ];
-const MOBILE_OY = 0.16; // telefoon: tekst onderin, auto omhoog
+const MOBILE_OY = -0.16; // telefoon: tekst bovenin, auto omlaag
 
 async function boot() {
   try { if (!(await fetch(MODEL, { method: 'HEAD' })).ok) return; } catch { return; }
@@ -31,9 +31,9 @@ async function boot() {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x111111, 0.5));
-  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 6, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.8); rim.position.set(-4, 3, -5); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xfff0d8, 0x1a140c, 0.55));
+  const key = new THREE.DirectionalLight(0xfff1dc, 1.6); key.position.set(3, 6, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffc9a0, 0.8); rim.position.set(-4, 3, -5); scene.add(rim);
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 100);
   const car = (await new GLTFLoader().loadAsync(MODEL)).scene;
@@ -48,7 +48,7 @@ async function boot() {
   const tex = draw => { const c = document.createElement('canvas'); c.width = c.height = 256; draw(c.getContext('2d')); return new THREE.CanvasTexture(c); };
   const radial = (g, rgba) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, rgba); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); };
   const L = Math.max(size.x, size.z) * s;
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(L * 2.6, L * 2.6), new THREE.MeshBasicMaterial({ map: tex(g => radial(g, 'rgba(255,255,255,.08)')), transparent: true, depthWrite: false }));
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(L * 2.6, L * 2.6), new THREE.MeshBasicMaterial({ map: tex(g => radial(g, 'rgba(255,222,170,.10)')), transparent: true, depthWrite: false }));
   glow.rotation.x = -Math.PI / 2; glow.position.y = 0.002; scene.add(glow);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex(g => radial(g, 'rgba(0,0,0,.85)')), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.004;
