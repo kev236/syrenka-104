@@ -52,8 +52,7 @@
         <div class="actions"><a class="primary" href="#kontakt">Skontaktuj się</a><a class="secondary" href="#auto">Zobacz szczegóły</a></div>
       </div>
       <div class="stage" id="stage">
-        <iframe id="model3d" title="Model 3D Syreny 105" src="https://sketchfab.com/models/5c62bd8d09594da7bbad81944329203a/embed?autostart=1&amp;autospin=0.25&amp;preload=1&amp;transparent=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_hint=2&amp;dnt=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe>
-        <div class="model-tag">Syrena — model 3D</div>
+        <iframe id="model3d" title="Model 3D Syreny 105" src="" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
         <p class="credit">Model poglądowy: <a href="https://sketchfab.com/3d-models/syrena-105-passenger-car-5c62bd8d09594da7bbad81944329203a" target="_blank" rel="noopener">Syrena 105</a> (to samo nadwozie), skan: <a href="https://sketchfab.com/mitkrakow" target="_blank" rel="noopener">Muzeum Inżynierii i Techniki w Krakowie</a>, licencja <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Sprzedawany egzemplarz jest biały — zobacz zdjęcia.</p>
       </div>
     </section>
@@ -139,5 +138,31 @@
   </main>
   <footer><span>Sprzedaż prywatna · strona niezwiązana z FSO ani FSM</span><span>Syrena 104</span><span>Zrobione z miłością.</span></footer>
 
+  <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+  <script>
+  {
+    const frame = document.getElementById('model3d');
+    const UID = '5c62bd8d09594da7bbad81944329203a';
+    const fallback = () => { frame.src = 'https://sketchfab.com/models/' + UID + '/embed?autostart=1&autospin=0.25&transparent=1&ui_theme=dark&ui_infos=0&dnt=1'; };
+    try {
+      const client = new Sketchfab(frame);
+      client.init(UID, {
+        autostart: 1, preload: 1, transparent: 1, ui_theme: 'dark', ui_infos: 0, ui_hint: 2, dnt: 1,
+        autospin: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.25,
+        success: api => {
+          api.start();
+          api.addEventListener('viewerready', () => {
+            api.getCameraLookAt((err, cam) => {
+              if (err) return;
+              const [px, py, pz] = cam.position, [tx, ty, tz] = cam.target, k = innerWidth < 600 ? 1.9 : 1.6;
+              api.setCameraLookAt([tx + (px - tx) * k, ty + (py - ty) * k, tz + (pz - tz) * k], cam.target, 0);
+            });
+          });
+        },
+        error: fallback
+      });
+    } catch (e) { fallback(); }
+  }
+  </script>
 </body>
 </html>
