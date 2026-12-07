@@ -84,7 +84,7 @@ async function boot() {
     camera.lookAt(target);
     const ox = mobile ? 0 : lerp(a.ox, b.ox, f);
     const oy = mobile ? (i === 0 ? lerp(a.oy * 0.6, MOBILE_OY, f) : MOBILE_OY) : lerp(a.oy, b.oy, f);
-    camera.setViewOffset(W, H, -ox * W, -oy * H, W, H);
+    camera.setViewOffset(W, H, -ox * W, oy * H, W, H);
     if (dirty || p !== last || idle) { renderer.render(scene, camera); dirty = false; last = p; }
     requestAnimationFrame(frame);
   }
