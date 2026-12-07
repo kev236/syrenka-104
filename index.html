@@ -434,39 +434,56 @@
       catch { say('Skopiuj adres: ' + url); }
     }));
 
-    // Desktop met scrollwiel: soepel en gecontroleerd scrollen, en in de 3D-intro zacht inklikken op elke stap
+    // Desktop met scrollwiel: rustig en gecontroleerd. In de 3D-intro schuift elke wielbeweging één stap door
+    // met een langzame, vloeiende overgang; daarbuiten scrolt het wiel zacht en kalm.
     if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.style.scrollBehavior = 'auto';
-      let target = scrollY, pos = scrollY, anim = false, idle, dir = 1;
+      const STEP_MS = 1500, MAX_TICK = 140, EASE = 0.075;
+      let target = scrollY, pos = scrollY, mode = null, tween = null, acc = 0, accT;
       const maxY = () => document.documentElement.scrollHeight - innerHeight;
-      const loop = () => {
-        pos += (target - pos) * 0.1;
-        if (Math.abs(target - pos) < 0.5) { pos = target; anim = false; }
-        scrollTo(0, pos);
-        if (anim) requestAnimationFrame(loop);
+      const clampY = y => Math.max(0, Math.min(maxY(), y));
+      const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const tick = now => {
+        if (mode === 'tween') {
+          const t = Math.min(1, (now - tween.t0) / tween.ms);
+          pos = tween.from + (tween.to - tween.from) * inOut(t);
+          scrollTo(0, pos);
+          if (t < 1) return requestAnimationFrame(tick);
+          target = pos; mode = null; return;
+        }
+        if (mode === 'glide') {
+          pos += (target - pos) * EASE;
+          if (Math.abs(target - pos) < 0.5) { pos = target; mode = null; }
+          scrollTo(0, pos);
+          if (mode) requestAnimationFrame(tick);
+        }
       };
-      const go = y => { target = Math.max(0, Math.min(maxY(), y)); if (!anim) { anim = true; pos = scrollY; requestAnimationFrame(loop); } };
-      // Na het wielen: dicht bij een stap? Dan rustig naar die stap glijden
-      const settle = () => {
-        const r = scr.getBoundingClientRect(), top = r.top + scrollY, end = top + r.height - innerHeight;
-        if (target < top - 4 || target > end - 4) return;
-        // In de scrollrichting inklikken: een klein wieltikje schuift door naar de volgende stap
-        const s = (target - top) / innerHeight;
-        const step = dir > 0 ? Math.ceil(s - 0.08) : Math.floor(s + 0.08);
-        go(top + Math.max(0, Math.min(Math.round((end - top) / innerHeight), step)) * innerHeight);
-      };
+      const glide = y => { target = clampY(y); if (mode !== 'glide') { if (mode !== 'tween') pos = scrollY; mode = 'glide'; requestAnimationFrame(tick); } };
+      const tweenTo = (y, ms = STEP_MS) => { tween = { from: scrollY, to: clampY(y), t0: performance.now(), ms }; mode = 'tween'; requestAnimationFrame(tick); };
+      const zone = () => { const r = scr.getBoundingClientRect(), top = r.top + scrollY; return { top, end: top + r.height - innerHeight, n: Math.round((r.height - innerHeight) / innerHeight) }; };
+
       addEventListener('wheel', e => {
         if (e.ctrlKey || lb.open || sheet.classList.contains('open')) return;
         e.preventDefault();
+        if (mode === 'tween') return; // tijdens een stap-overgang telt extra draaien niet mee
         const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-        dir = Math.sign(d) || dir;
-        go(target + Math.max(-240, Math.min(240, d)));
-        clearTimeout(idle); idle = setTimeout(settle, 160);
+        const z = zone(), y = mode === 'glide' ? target : scrollY;
+        const inside = d > 0 ? (y >= z.top - 2 && y < z.end - 2) : (y > z.top + 2 && y <= z.end + 2);
+        if (inside) {
+          acc += d; clearTimeout(accT); accT = setTimeout(() => acc = 0, 250);
+          if (Math.abs(acc) < 40) return;
+          const cur = (scrollY - z.top) / innerHeight;
+          const step = Math.max(0, Math.min(z.n, acc > 0 ? Math.floor(cur + 0.05) + 1 : Math.ceil(cur - 0.05) - 1));
+          acc = 0;
+          tweenTo(z.top + step * innerHeight);
+          return;
+        }
+        glide(y + Math.max(-MAX_TICK, Math.min(MAX_TICK, d)));
       }, { passive: false });
-      // Andere manieren van scrollen (toetsenbord, scrollbalk, links) gewoon laten werken
-      addEventListener('scroll', () => { if (!anim) { target = pos = scrollY; } }, { passive: true });
-      document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); go(el.getBoundingClientRect().top + scrollY - 70); history.replaceState(null, '', a.getAttribute('href')); });
-      window.__smoothGo = go;
+      // Andere manieren van scrollen (toetsenbord, scrollbalk) gewoon laten werken
+      addEventListener('scroll', () => { if (!mode) target = pos = scrollY; }, { passive: true });
+      document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault(); const to = el.getBoundingClientRect().top + scrollY - 70; tweenTo(to, Math.min(1800, 600 + Math.abs(to - scrollY) * 0.25)); history.replaceState(null, '', a.getAttribute('href')); });
+      window.__smoothGo = y => tweenTo(y);
     }
 
     const shots = [...document.querySelectorAll('[data-full]')], lb = document.getElementById('lb');
