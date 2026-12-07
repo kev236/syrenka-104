@@ -91,7 +91,10 @@ async function boot() {
     if (!act) return;
     const a0 = act.getBoundingClientRect().bottom - scrolly.getBoundingClientRect().top;
     const b0 = btn ? btn.offsetTop - 16 : H - 100;
-    const bandTop = a0 + (mobile ? 28 : 36), bandBot = Math.max(bandTop + 120, b0);
+    const bandTop = a0 + (mobile ? 24 : 28);
+    // Weinig ruimte (laag scherm)? Dan mag de auto onderaan achter de scrollknop doorlopen
+    let bandBot = b0;
+    if (bandBot - bandTop < H * 0.4) bandBot = Math.min(H - 8, bandTop + H * 0.4);
     const K = KEYS[0], fit = Math.max(1, (mobile ? 1.45 : 1.75) / camera.aspect), D0 = baseDist * fit;
     const m0 = project(K.az, K.el, D0);
     // De bounding box is ruimer dan de auto zelf: met 1,12 vult de auto de vrije band goed
