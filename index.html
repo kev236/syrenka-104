@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     /* Redakcyjny monochrom: czerń, biel, zero koloru — kolor daje tylko auto i zdjęcia. */
-    :root{--bg:#e8dcc5;--card:#ddcfb3;--fg:#221b13;--muted:rgba(34,27,19,.74);--faint:rgba(34,27,19,.58);--line:rgba(34,27,19,.16);--strong:rgba(34,27,19,.4);--red:#b3312a;--red-hi:#9a2620;--max:1120px;--px:clamp(24px,4vw,32px);--ease:cubic-bezier(.16,1,.3,1)}
+    :root{--bg:#17130e;--card:#231c15;--fg:#f1e7d2;--muted:rgba(241,231,210,.74);--faint:rgba(241,231,210,.56);--line:rgba(241,231,210,.14);--strong:rgba(241,231,210,.38);--red:#c23a30;--red-hi:#a82f27;--max:1120px;--px:clamp(24px,4vw,32px);--ease:cubic-bezier(.16,1,.3,1)}
     /* Ciemny motyw: nocny garaż. Jasny motyw: pożółkły papier broszury z lat 60. */
     .dark{--bg:#17130e;--card:#221c15;--fg:#f1e7d2;--muted:rgba(241,231,210,.74);--faint:rgba(241,231,210,.55);--line:rgba(241,231,210,.16);--strong:rgba(241,231,210,.4);background:var(--bg);color:var(--fg)}
     *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -180,28 +180,24 @@
       </div>
       </div>
     </section>
-    <div class="blend down" aria-hidden="true"></div>
 
     <style>
-      /* Zachte overgang tussen de donkere garage en het papier, in plaats van een harde rand */
-      .blend{height:clamp(180px,38vh,380px);pointer-events:none}
-      .blend.down{background:linear-gradient(#17130e 0%,#2a2219 22%,#5a4a38 48%,#a8977c 72%,#e8dcc5 100%)}
-      .blend.up{background:linear-gradient(#e8dcc5 0%,#a8977c 28%,#5a4a38 52%,#2a2219 78%,#17130e 100%)}
+      .tone{background:linear-gradient(#17130e,#1e1812 18%,#1e1812 82%,#17130e)}
       .sec{padding-block:clamp(96px,11vw,128px) clamp(72px,9vw,96px)}
-      .top{border-top:2px solid var(--fg);padding-top:20px;margin-bottom:32px;color:var(--red);font-weight:500}
+      .top{border-top:1px solid var(--strong);padding-top:20px;margin-bottom:32px;color:#e0614c;font-weight:500}
       .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
       .h2{font-size:clamp(40px,5vw,56px);line-height:1}
       .head p{margin:0;color:var(--muted);max-width:360px;justify-self:end}
       .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:64px 0 0;list-style:none;padding:0}
       .card{background:var(--card);border-radius:2px;overflow:hidden}
       .card button{display:block;width:100%;height:100%;text-align:left;cursor:zoom-in}
-      .card .pic{aspect-ratio:3/2;overflow:hidden;background:#d8cbb0}
+      .card .pic{aspect-ratio:3/2;overflow:hidden;background:#2a2219}
       .card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
       .card button:hover img{transform:scale(1.03)}
       .card .txt{padding:20px 20px 22px}
       .card h3{font:600 14px Inter,sans-serif;margin:0}
       .card p{font-size:13px;color:var(--muted);margin:6px 0 12px}
-      .card .more{font:500 12px Inter,sans-serif;color:var(--red)}
+      .card .more{font:500 12px Inter,sans-serif;color:#e0614c}
       .card button:hover .more{text-decoration:underline;text-underline-offset:3px}
       .soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0 0;list-style:none;padding:0}
       .soon li{aspect-ratio:3/1;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:12px}
@@ -214,7 +210,7 @@
       .lb-ui{border-color:rgba(241,231,210,.2);background:rgba(23,19,14,.7);color:#f1e7d2}.lb-ui:hover{background:#f1e7d2;color:#17130e}
       .lb-x{top:16px;right:16px}.lb-p{left:16px;top:50%;transform:translateY(-50%)}.lb-n{right:16px;top:50%;transform:translateY(-50%)}
     </style>
-    <section class="sec" id="zdjecia" aria-labelledby="h-zdj" style="padding-top:clamp(24px,4vw,48px)">
+    <section class="sec tone" id="zdjecia" aria-labelledby="h-zdj" style="padding-top:clamp(40px,6vw,72px)">
       <div class="in">
         <p class="label top rv">Prawdziwe zdjęcia</p>
         <div class="head rv">
@@ -245,7 +241,7 @@
       .why .ph img{width:100%;height:100%;object-fit:cover}
       .feats{display:flex;flex-direction:column;gap:40px;list-style:none;margin:0;padding:0}
       .feats li{display:grid;grid-template-columns:40px 1fr;gap:20px}
-      .ico{width:40px;height:40px;border-radius:50%;border:1px solid var(--strong);color:var(--red);display:grid;place-items:center}
+      .ico{width:40px;height:40px;border-radius:50%;border:1px solid var(--strong);color:#e0614c;display:grid;place-items:center}
       .ico svg{width:18px;height:18px}
       .feats h3{font:500 16px Inter,sans-serif;margin:8px 0 6px}
       .feats p{margin:0;color:var(--muted);font-size:15px;max-width:420px}
@@ -264,7 +260,7 @@
             <li class="rv" style="transition-delay:.2s"><span class="ico"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><div><h3>Dokładnie wyczyszczona</h3><p>Auto zostało starannie wyczyszczone z zewnątrz i w środku. <span class="tbd">Szczegóły stanu technicznego pojawią się wkrótce.</span></p></div></li>
             <li class="rv" style="transition-delay:.4s"><span class="ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><div><h3>Oględziny w Polsce</h3><p>Auto stoi w Polsce. Oględziny i przekazanie odbywają się na miejscu, po wcześniejszym umówieniu.</p></div></li>
           </ul>
-          <a class="link rv" href="#kontakt" style="margin-top:36px;color:var(--red)">Umów oględziny <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link rv" href="#kontakt" style="margin-top:36px;color:#e0614c">Umów oględziny <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -273,7 +269,7 @@
       .spec{display:grid;grid-template-columns:1fr 1fr;gap:64px}
       .price{margin-top:28px}
       .price strong{display:block;font:400 clamp(40px,5vw,56px)/1 'Instrument Serif',Georgia,serif;margin-top:10px}.price strong small{font-size:.5em}
-      .badge{display:inline-block;margin-top:14px;padding:5px 12px;border:1.5px solid var(--red);color:var(--red);border-radius:999px;font:600 14px 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.12em}
+      .badge{display:inline-block;margin-top:14px;padding:5px 12px;border:1.5px solid #e0614c;color:#e0614c;border-radius:999px;font:600 14px 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.12em}
       dl.tab{margin:0;border-top:1px solid var(--line)}
       dl.tab div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
       dl.tab dt{color:var(--faint);font-size:14px}
@@ -287,7 +283,7 @@
       .faq details p{margin:0 0 24px;color:var(--muted);max-width:60ch}
       @media(max-width:860px){.spec{grid-template-columns:1fr;gap:40px}}
     </style>
-    <section class="sec" id="dane" aria-labelledby="h-dane" style="padding-top:0">
+    <section class="sec tone" id="dane" aria-labelledby="h-dane">
       <div class="in">
         <p class="label top rv">Dane</p>
         <div class="spec">
@@ -340,7 +336,6 @@
       .book .btn{margin-top:32px;cursor:default}
       .book .note{display:block;margin-top:14px}
     </style>
-    <div class="blend up" aria-hidden="true"></div>
     <section class="book dark" id="kontakt" aria-labelledby="h-kontakt">
       <img src="img/voor-links-800.jpg" srcset="img/voor-links-800.jpg 800w, img/voor-links.jpg 1600w" sizes="100vw" alt="" width="1600" height="901" loading="lazy">
       <div class="in">
