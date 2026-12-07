@@ -391,12 +391,13 @@
     document.querySelectorAll('.cap').forEach(el => capIO.observe(el));
 
     // Telefon: één vaste tekst bovenin die wisselt per stap, zodat er geen tekst over de auto schuift
+    const stageEl = document.getElementById('stage'), VH = () => stageEl.clientHeight || innerHeight;
     const mcap = document.getElementById('mcap'), scr = document.getElementById('scrolly'), caps = [...document.querySelectorAll('.view .cap')];
     let shown = -1, tick = false;
     const sync = () => {
       tick = false;
       if (innerWidth > 700) return;
-      const r = scr.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      const r = scr.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - VH())));
       const idx = Math.round(p * caps.length) - 1; // -1 = hero, daarna 0..2
       if (idx === shown) return;
       shown = idx;
@@ -410,12 +411,12 @@
     // Duidelijke 'scroll verder'-knop: toont de stap en springt bij een tik naar de volgende
     const next = document.getElementById('next'), nt = document.getElementById('next-t'), nn = document.getElementById('next-n');
     const long = ['Przewiń w dół, aby obejrzeć auto', 'Przewiń dalej', 'Przewiń dalej', 'Przewiń do zdjęć'], short = ['Przewiń w dół', 'Przewiń dalej', 'Przewiń dalej', 'Do zdjęć'];
-    const stepNow = () => { const r = scr.getBoundingClientRect(); return Math.min(3, Math.max(0, Math.round(-r.top / innerHeight))); };
+    const stepNow = () => { const r = scr.getBoundingClientRect(); return Math.min(3, Math.max(0, Math.round(-r.top / VH()))); };
     const upd = () => { const i = stepNow(); nt.textContent = (innerWidth < 420 ? short : long)[i]; nn.textContent = (i + 1) + ' / 4'; const r = scr.getBoundingClientRect(); next.classList.toggle('off', r.bottom < innerHeight * 1.05); };
     addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); upd();
     next.addEventListener('click', () => {
       const i = stepNow(), top = scr.getBoundingClientRect().top + scrollY;
-      const to = i >= 3 ? document.getElementById('zdjecia').getBoundingClientRect().top + scrollY - 70 : top + (i + 1) * innerHeight;
+      const to = i >= 3 ? document.getElementById('zdjecia').getBoundingClientRect().top + scrollY - 70 : top + (i + 1) * VH();
       if (window.__smoothGo) window.__smoothGo(to); else scrollTo({ top: to, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
 
@@ -455,7 +456,7 @@
       };
       const glide = y => { target = clampY(y); if (mode !== 'glide') { if (mode !== 'tween') pos = scrollY; mode = 'glide'; requestAnimationFrame(tick); } };
       const tweenTo = (y, ms = STEP_MS) => { tween = { from: scrollY, to: clampY(y), t0: performance.now(), ms }; mode = 'tween'; requestAnimationFrame(tick); };
-      const zone = () => { const r = scr.getBoundingClientRect(), top = r.top + scrollY; return { top, end: top + r.height - innerHeight, n: Math.round((r.height - innerHeight) / innerHeight) }; };
+      const zone = () => { const r = scr.getBoundingClientRect(), top = r.top + scrollY; return { top, end: top + r.height - VH(), n: Math.round((r.height - VH()) / VH()) }; };
 
       addEventListener('wheel', e => {
         if (e.ctrlKey || lb.open || sheet.classList.contains('open')) return;
@@ -467,10 +468,10 @@
         if (inside) {
           acc += d; clearTimeout(accT); accT = setTimeout(() => acc = 0, 250);
           if (Math.abs(acc) < 40) return;
-          const cur = (scrollY - z.top) / innerHeight;
+          const cur = (scrollY - z.top) / VH();
           const step = Math.max(0, Math.min(z.n, acc > 0 ? Math.floor(cur + 0.05) + 1 : Math.ceil(cur - 0.05) - 1));
           acc = 0;
-          tweenTo(z.top + step * innerHeight);
+          tweenTo(z.top + step * VH());
           return;
         }
         glide(y + Math.max(-MAX_TICK, Math.min(MAX_TICK, d)));

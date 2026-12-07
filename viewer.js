@@ -26,7 +26,7 @@ async function boot() {
   canvas.setAttribute('aria-hidden', 'true');
   stage.prepend(canvas);
   const small = innerWidth < 700;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: small || matchMedia('(pointer: coarse)').matches || devicePixelRatio < 1.5, alpha: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: small || matchMedia('(pointer: coarse)').matches || devicePixelRatio < 1.25, alpha: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -67,10 +67,10 @@ async function boot() {
   // het niet bijhoudt, en zodra je stilstaat wordt er één haarscherp beeld getekend.
   // Telefoon: adaptief (loopt goed). Desktop: één vaste resolutie, zonder wisselen tussen scrollen en stilstand.
   const PHONE = innerWidth < 700 || matchMedia('(pointer: coarse)').matches;
-  const MAX_PX = (PHONE ? 2.6 : 3.0) * 1e6, MAX_DPR = PHONE ? 2 : 1.5;
-  let quality = 1, sharp = true;
+  const MAX_PX = (PHONE ? 2.6 : 2.0) * 1e6, MAX_DPR = PHONE ? 2 : 1.25;
+  let quality = 1, sharp = true, deskQ = 1, deskSlow = 0, deskChecked = 0;
   function applySize(full) {
-    const pr = Math.min(devicePixelRatio, MAX_DPR, Math.sqrt(MAX_PX / (W * H))) * (full || !PHONE ? 1 : quality);
+    const pr = Math.min(devicePixelRatio, MAX_DPR, Math.sqrt(MAX_PX / (W * H))) * (PHONE ? (full ? 1 : quality) : deskQ);
     const want = Math.max(0.5, pr);
     if (Math.abs(renderer.getPixelRatio() - want) > 0.01 || full === 'force') { renderer.setPixelRatio(want); renderer.setSize(W, H, false); }
     sharp = !!full || quality >= 1 || !PHONE;
@@ -78,7 +78,7 @@ async function boot() {
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; mobile = W < 700;
     top = scrolly.getBoundingClientRect().top + scrollY;
-    span = Math.max(1, scrolly.offsetHeight - innerHeight);
+    span = Math.max(1, scrolly.offsetHeight - H); // H = vaste stage-hoogte (svh), niet afhankelijk van de adresbalk
     camera.aspect = W / H;
     applySize('force');
     need = true;
@@ -116,6 +116,12 @@ async function boot() {
       cur = reduced ? goal : Math.min(1, Math.max(0, cur + diff * Math.min(1, Math.max(0.08, dt / (PHONE ? 90 : 45)))));
       // Tijdens beweging: resolutie omlaag als frames te traag zijn, weer omhoog als het ruim lukt
       frames++;
+      // Desktop: eerste ~240 bewegende frames meten; loopt het niet soepel, dan één keer omlaag (en daar blijven)
+      if (!PHONE && frames > 20 && deskChecked < 240 && dt < 200) {
+        deskChecked++;
+        if (dt > 20) deskSlow++;
+        if (deskSlow > 25 && deskQ > 0.7) { deskQ = deskQ > 0.85 ? 0.8 : 0.7; deskSlow = 0; applySize(true); }
+      }
       if (PHONE && frames > 30 && dt < 200) {
         if (dt > 24) { fast = 0; if (++slow > 6 && quality > 0.5) { quality = Math.max(0.5, quality - 0.15); slow = 0; } }
         else if (dt < 18) { slow = 0; if (++fast > 45 && quality < 1) { quality = Math.min(1, quality + 0.1); fast = 0; } }
