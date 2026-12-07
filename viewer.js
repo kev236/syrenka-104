@@ -7,12 +7,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Camerastanden per stap: hoek rond de auto (az), hoogte (el), afstand (d), verschuiving van de auto in beeld (ox, oy)
 const KEYS = [
-  { az: 0.72, el: 0.14, d: 1.25, ox: 0,     oy: -0.3 }, // hero: auto onder de titel
+  { az: 0.72, el: 0.14, d: 1.4,  ox: 0,     oy: 0.2 }, // hero: auto onder de titel
   { az: 0.10, el: 0.10, d: 0.92, ox: 0.16,  oy: 0.04 },  // przód (tekst links)
   { az: 1.57, el: 0.06, d: 1.30, ox: -0.14, oy: 0.08 },  // profil (tekst rechts)
   { az: 2.62, el: 0.20, d: 1.12, ox: 0.12,  oy: 0.06 },  // tył (tekst links)
 ];
-const MOBILE_OY = 0.2; // telefoon: tekst onderin, auto omhoog
+const MOBILE_OY = -0.18; // telefoon: tekst onderin, auto omhoog
 
 async function boot() {
   try { if (!(await fetch(MODEL, { method: 'HEAD' })).ok) return; } catch { return; }
@@ -83,7 +83,7 @@ async function boot() {
     camera.position.set(Math.sin(az) * Math.cos(el) * d, target.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
     camera.lookAt(target);
     const ox = mobile ? 0 : lerp(a.ox, b.ox, f);
-    const oy = mobile ? (i === 0 ? lerp(a.oy * 0.6, MOBILE_OY, f) : MOBILE_OY) : lerp(a.oy, b.oy, f);
+    const oy = mobile ? (i === 0 ? lerp(a.oy * 0.7, MOBILE_OY, f) : MOBILE_OY) : lerp(a.oy, b.oy, f);
     camera.setViewOffset(W, H, -ox * W, oy * H, W, H);
     if (dirty || p !== last || idle) { renderer.render(scene, camera); dirty = false; last = p; }
     requestAnimationFrame(frame);
