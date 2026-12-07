@@ -16,7 +16,7 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-camera.position.set(6.0, 2.5, 7.4);
+camera.position.set(6.6, 2.4, 8.0);
 camera.lookAt(0, 0.68, 0);
 
 scene.add(new THREE.HemisphereLight(0xfff6e6, 0x1a2420, 1.1));
@@ -26,7 +26,7 @@ const rim = new THREE.DirectionalLight(0xff8a8f, 0.9); rim.position.set(-5, 3, -
 // ---------- Materialen (kleuren van de foto's) ----------
 const paint = new THREE.MeshPhysicalMaterial({ color: 0xe8e4d8, metalness: 0.05, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide });
 const chrome = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.08 });
-const glass = new THREE.MeshPhysicalMaterial({ color: 0x223038, metalness: 0.1, roughness: 0.03, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+const glass = new THREE.MeshPhysicalMaterial({ color: 0x18232a, metalness: 0.3, roughness: 0.02, transparent: true, opacity: 0.82, side: THREE.DoubleSide });
 const rubber = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 });
 const darkMat = new THREE.MeshStandardMaterial({ color: 0x0b0d0c, roughness: 0.8 });
 const seatMat = new THREE.MeshStandardMaterial({ color: 0x7c2226, roughness: 0.85 });
@@ -59,11 +59,11 @@ function bottom(z) {
   return b;
 }
 function top(z) {
-  if (z > 0.55) return 0.96 - 0.19 * Math.pow((z - 0.55) / 1.45, 2);
+  if (z > 0.55) return 0.96 - 0.13 * Math.pow((z - 0.55) / 1.45, 2);
   if (z < -1.3) return 0.96 - 0.15 * Math.pow((-1.3 - z) / 0.7, 2);
   return 0.96;
 }
-const hoodDip = z => 0.075 * smooth(0.5, 1.7, z);
+const hoodDip = z => 0.05 * smooth(0.5, 1.7, z);
 function sec(z) { const t = top(z), b = bottom(z); return { w: halfW(z), yc: (t + b) / 2, hh: Math.max(0.001, (t - b) / 2) }; }
 function xAt(y, z) {
   const s = sec(z), t = Math.abs(y - s.yc) / s.hh;
@@ -130,19 +130,19 @@ const cabinGeo = loft(range(gZ0, gZ1, 110), z => {
   const yb = top(z) - 0.02, yt = Math.max(yb + 0.001, gTop(z)), wb = gW(z), pts = [];
   for (let j = 0; j <= 40; j++) {
     const th = (j / 40) * Math.PI, c = Math.cos(th), si = Math.sin(th);
-    const v = Math.pow(si, 2 / 4);
+    const v = Math.pow(si, 2 / 6);
     const y = yb + (yt - yb) * v;
-    const wl = wb * (1 - 0.2 * v);
-    pts.push([wl * sp(c, 2 / 4), y]);
+    const wl = wb * (1 - 0.12 * v);
+    pts.push([wl * sp(c, 2 / 6), y]);
   }
   return pts;
 }, false, (x, y, z) => {
   const ax = Math.abs(x);
-  if (y > 1.375 || y < 1.0) return 0;               // dak en onderrand: lak
+  if (y > 1.31 || y < 1.03) return 0;               // dak en onderrand: lak
   if (z > 0.13) return ax < 0.53 ? 1 : 0;            // voorruit, A-stijlen
   if (z < -0.62) {
     if (ax < 0.47) return 1;                         // achterruit
-    return (z > -1.06 && y < 1.34) ? 1 : 0;          // achterste zijruit, C-stijl
+    return (z > -1.06 && y < 1.29) ? 1 : 0;          // achterste zijruit, C-stijl
   }
   if (z < -0.24 && z > -0.33) return 0;              // B-stijl
   return ax > 0.3 ? 1 : 0;                           // portierramen
@@ -150,9 +150,9 @@ const cabinGeo = loft(range(gZ0, gZ1, 110), z => {
 add(cabinGeo, [paint, glass]);
 
 // Interieur: rode banken, dashboard, stuur (linksgestuurd)
-add(new THREE.BoxGeometry(1.15, 0.36, 0.12), seatMat, [0, 1.12, -0.28], [-0.2, 0, 0]);
+add(new THREE.BoxGeometry(1.15, 0.3, 0.12), seatMat, [0, 1.08, -0.28], [-0.2, 0, 0]);
 add(new THREE.BoxGeometry(1.15, 0.12, 0.42), seatMat, [0, 0.96, -0.05]);
-add(new THREE.BoxGeometry(1.1, 0.34, 0.12), seatMat, [0, 1.12, -0.98], [-0.25, 0, 0]);
+add(new THREE.BoxGeometry(1.1, 0.28, 0.12), seatMat, [0, 1.08, -0.98], [-0.25, 0, 0]);
 add(new THREE.BoxGeometry(1.2, 0.12, 0.25), darkMat, [0, 1.03, 0.5]);
 add(new THREE.TorusGeometry(0.16, 0.012, 8, 40), rubber, [0.3, 1.13, 0.3], [-0.55, 0, 0]);
 
@@ -181,8 +181,8 @@ const grilleTex = canvasTex(512, 200, (g, w, h) => {
   for (let y = 0; y < h; y += 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
 });
 const gz = zFront(0, 0.6);
-add(new THREE.BoxGeometry(0.66, 0.3, 0.12), darkMat, [0, 0.6, gz - 0.05]);
-add(new THREE.PlaneGeometry(0.6, 0.24), new THREE.MeshStandardMaterial({ map: grilleTex, roughness: 0.6, metalness: 0.3 }), [0, 0.6, gz + 0.012]);
+add(new THREE.BoxGeometry(0.64, 0.27, 0.12), darkMat, [0, 0.6, gz - 0.07]);
+add(new THREE.PlaneGeometry(0.58, 0.22), new THREE.MeshStandardMaterial({ map: grilleTex, roughness: 0.6, metalness: 0.3 }), [0, 0.6, gz - 0.005]);
 // Embleem op de motorkap
 add(new THREE.TorusGeometry(0.035, 0.008, 8, 24), chrome, [0, top(1.72) - hoodDip(1.72) + 0.005, 1.72], [-1.2, 0, 0]);
 
@@ -261,7 +261,7 @@ const shadowTex = canvasTex(256, 256, (g, w, h) => {
   r.addColorStop(0, 'rgba(0,0,0,0.75)'); r.addColorStop(0.55, 'rgba(0,0,0,0.35)'); r.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = r; g.fillRect(0, 0, w, h);
 });
-add(new THREE.CircleGeometry(4.3, 64), new THREE.MeshBasicMaterial({ color: 0x0a1412, transparent: true, opacity: 0.8 }), [0, 0.005, 0], [-Math.PI / 2, 0, 0], scene);
+add(new THREE.CircleGeometry(3.0, 64), new THREE.MeshBasicMaterial({ color: 0x0a1412, transparent: true, opacity: 0.45 }), [0, 0.005, 0], [-Math.PI / 2, 0, 0], scene);
 const shadow = add(new THREE.PlaneGeometry(2.2, 4.8), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }), [0, 0.012, 0], [-Math.PI / 2, 0, 0], car);
 
 // ---------- Weergave en interactie ----------
