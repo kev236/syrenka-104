@@ -13,10 +13,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3312a'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='%23f1e7d2' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     /* Redakcyjny monochrom: czerń, biel, zero koloru — kolor daje tylko auto i zdjęcia. */
-    :root{--bg:#efe6d3;--card:#e5d9c1;--fg:#221b13;--muted:rgba(34,27,19,.74);--faint:rgba(34,27,19,.58);--line:rgba(34,27,19,.16);--strong:rgba(34,27,19,.4);--red:#b3312a;--red-hi:#9a2620;--max:1120px;--px:clamp(24px,4vw,32px);--ease:cubic-bezier(.16,1,.3,1)}
+    :root{--bg:#e8dcc5;--card:#ddcfb3;--fg:#221b13;--muted:rgba(34,27,19,.74);--faint:rgba(34,27,19,.58);--line:rgba(34,27,19,.16);--strong:rgba(34,27,19,.4);--red:#b3312a;--red-hi:#9a2620;--max:1120px;--px:clamp(24px,4vw,32px);--ease:cubic-bezier(.16,1,.3,1)}
     /* Ciemny motyw: nocny garaż. Jasny motyw: pożółkły papier broszury z lat 60. */
     .dark{--bg:#17130e;--card:#221c15;--fg:#f1e7d2;--muted:rgba(241,231,210,.74);--faint:rgba(241,231,210,.55);--line:rgba(241,231,210,.16);--strong:rgba(241,231,210,.4);background:var(--bg);color:var(--fg)}
     *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -28,11 +28,11 @@
     h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
     :focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
     .in{max-width:var(--max);margin:0 auto;width:100%;padding-inline:var(--px)}
-    .label{font:400 11px/1.4 Inter,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);margin:0}
+    .label{font:500 13px/1.3 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--faint);margin:0}
     .tbd{color:var(--faint);font-style:italic}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border:1px solid var(--strong);border-radius:2px;font:500 14px Inter,sans-serif;transition:background .3s,color .3s,border-color .3s}
     .btn-red{background:var(--red);border-color:var(--red);color:#fff}
-    a.btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}a.btn-red:hover{background:var(--red-hi);border-color:var(--red-hi);color:#fff}
+    a.btn:hover,button.btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}a.btn-red:hover{background:var(--red-hi);border-color:var(--red-hi);color:#fff}
     .link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 14px Inter,sans-serif;transition:opacity .3s}
     .link:hover{opacity:.65}
     .arrow{width:16px;height:16px;flex:none}
@@ -53,6 +53,7 @@
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
   </svg>
 
@@ -61,7 +62,7 @@
     .nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{font:500 14px Inter,sans-serif;letter-spacing:.02em;padding:12px 0}
     .links{display:flex;gap:32px;list-style:none;margin:0;padding:0}
-    .links a{font:500 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);transition:color .3s;padding:12px 0;display:block}
+    .links a{font:500 15px 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);transition:color .3s;padding:12px 0;display:block}
     .links a:hover{color:var(--fg)}
     .burger{display:none;width:44px;height:44px;align-items:center;justify-content:center;position:relative;z-index:41}
     .burger i{display:block;width:22px;height:8px;position:relative}
@@ -110,7 +111,8 @@
       .hero h1{font-size:clamp(50px,8.2vw,104px);line-height:.95;letter-spacing:-2px;max-width:780px;margin:22px auto 0}
       .hero h1 em{color:#e0614c}
       .hero .label{color:#e0614c}
-      .hero .sub{font-size:clamp(16px,1.5vw,18px);color:var(--muted);max-width:450px;margin:22px auto 8px}
+      .hero .sub{font-size:clamp(16px,1.5vw,18px);color:var(--muted);max-width:450px;margin:22px auto 14px}
+      .hero-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
       .cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
       .cue i{width:1px;height:38px;background:linear-gradient(var(--fg),transparent);transform-origin:top;animation:cue 2.2s ease-in-out infinite}
       @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -138,7 +140,8 @@
           <p class="label up">Na sprzedaż · auto w Polsce</p>
           <h1 class="up">Syrena 104 <em>z&nbsp;historią</em></h1>
           <p class="sub up d1">Rodzinna pamiątka, starannie wyczyszczona. Szuka nowego właściciela, który doceni ją tak jak poprzedni.</p>
-          <a class="link up d2" href="#kontakt">Zapytaj o auto <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="label up d1" style="margin-top:4px">Cena wkrótce · do negocjacji</p>
+          <div class="up d2 hero-act"><a class="btn btn-red" href="#kontakt">Zapytaj o auto <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a><button class="btn share" type="button"><svg class="arrow" aria-hidden="true"><use href="#i-share"/></svg>Udostępnij</button></div>
         </div>
       </div>
 
@@ -153,8 +156,13 @@
       </div>
       </div>
     </section>
+    <div class="blend down" aria-hidden="true"></div>
 
     <style>
+      /* Zachte overgang tussen de donkere garage en het papier, in plaats van een harde rand */
+      .blend{height:clamp(180px,38vh,380px);pointer-events:none}
+      .blend.down{background:linear-gradient(#17130e 0%,#2a2219 22%,#5a4a38 48%,#a8977c 72%,#e8dcc5 100%)}
+      .blend.up{background:linear-gradient(#e8dcc5 0%,#a8977c 28%,#5a4a38 52%,#2a2219 78%,#17130e 100%)}
       .sec{padding-block:clamp(96px,11vw,128px) clamp(72px,9vw,96px)}
       .top{border-top:2px solid var(--fg);padding-top:20px;margin-bottom:32px;color:var(--red);font-weight:500}
       .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}
@@ -182,7 +190,7 @@
       .lb-ui{border-color:rgba(241,231,210,.2);background:rgba(23,19,14,.7);color:#f1e7d2}.lb-ui:hover{background:#f1e7d2;color:#17130e}
       .lb-x{top:16px;right:16px}.lb-p{left:16px;top:50%;transform:translateY(-50%)}.lb-n{right:16px;top:50%;transform:translateY(-50%)}
     </style>
-    <section class="sec" id="zdjecia" aria-labelledby="h-zdj">
+    <section class="sec" id="zdjecia" aria-labelledby="h-zdj" style="padding-top:clamp(24px,4vw,48px)">
       <div class="in">
         <p class="label top rv">Prawdziwe zdjęcia</p>
         <div class="head rv">
@@ -240,7 +248,8 @@
     <style>
       .spec{display:grid;grid-template-columns:1fr 1fr;gap:64px}
       .price{margin-top:28px}
-      .price strong{display:block;font:400 clamp(40px,5vw,56px)/1 'Instrument Serif',Georgia,serif;margin-top:10px}
+      .price strong{display:block;font:400 clamp(40px,5vw,56px)/1 'Instrument Serif',Georgia,serif;margin-top:10px}.price strong small{font-size:.5em}
+      .badge{display:inline-block;margin-top:14px;padding:5px 12px;border:1.5px solid var(--red);color:var(--red);border-radius:999px;font:600 14px 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.12em}
       dl.tab{margin:0;border-top:1px solid var(--line)}
       dl.tab div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
       dl.tab dt{color:var(--faint);font-size:14px}
@@ -260,7 +269,12 @@
         <div class="spec">
           <div class="rv">
             <h2 class="h2" id="h-dane">Wszystko, co warto wiedzieć</h2>
-            <div class="price"><p class="label">Cena</p><strong class="tbd">wkrótce</strong></div>
+            <div class="price">
+              <p class="label">Cena</p>
+              <strong><span class="tbd">wkrótce</span> <small>zł</small></strong>
+              <span class="badge">Cena do negocjacji</span>
+            </div>
+            <button class="btn share" type="button" style="margin-top:28px"><svg class="arrow" aria-hidden="true"><use href="#i-share"/></svg>Udostępnij ogłoszenie</button>
           </div>
           <dl class="tab rv">
             <div><dt>Model</dt><dd>Syrena 104</dd></div>
@@ -302,6 +316,7 @@
       .book .btn{margin-top:32px;cursor:default}
       .book .note{display:block;margin-top:14px}
     </style>
+    <div class="blend up" aria-hidden="true"></div>
     <section class="book dark" id="kontakt" aria-labelledby="h-kontakt">
       <img src="img/voor-links-800.jpg" srcset="img/voor-links-800.jpg 800w, img/voor-links.jpg 1600w" sizes="100vw" alt="" width="1600" height="901" loading="lazy">
       <div class="in">
@@ -310,6 +325,7 @@
           <p>Zadaj pytanie albo zaproponuj termin. Odpowiem najszybciej, jak to możliwe.</p>
           <span class="btn btn-red">Dane kontaktowe wkrótce</span>
           <span class="label note">E-mail i WhatsApp zostaną wkrótce dodane</span>
+          <button class="btn share" type="button" style="margin-top:18px"><svg class="arrow" aria-hidden="true"><use href="#i-share"/></svg>Wyślij link znajomemu</button>
         </div>
       </div>
     </section>
@@ -326,6 +342,8 @@
     .fbar{border-top:1px solid var(--line);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--faint)}
     @media(max-width:768px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child,.fgrid>div:last-child{grid-column:1/-1}}
   </style>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <style>.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,20px);background:#17130e;color:#f1e7d2;border:1px solid rgba(241,231,210,.2);padding:12px 18px;border-radius:2px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}.toast.on{opacity:1;transform:translate(-50%,0)}</style>
   <footer class="dark">
     <div class="in">
       <div class="fgrid">
@@ -367,6 +385,16 @@
     };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(sync); } }, { passive: true });
     addEventListener('resize', sync); sync();
+
+    // Udostępnij: systeemmenu op telefoon, anders link kopiëren
+    const toast = document.getElementById('toast');
+    const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 2600); };
+    const url = location.href.split('#')[0];
+    document.querySelectorAll('.share').forEach(b => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Syrena 104 na sprzedaż', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      try { await navigator.clipboard.writeText(url); say('Link skopiowany — możesz go wkleić znajomemu'); }
+      catch { say('Skopiuj adres: ' + url); }
+    }));
 
     const shots = [...document.querySelectorAll('[data-full]')], lb = document.getElementById('lb');
     const lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');

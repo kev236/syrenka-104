@@ -80,7 +80,7 @@ async function boot() {
   const targetP = () => Math.min(1, Math.max(0, (scrollY - top) / span));
 
   // Camera volgt de scroll met demping: vloeiend, ook bij een haperend scrollwiel
-  let cur = targetP(), need = true, visible = true, running = false, prev = performance.now(), slow = 0;
+  let cur = targetP(), need = true, visible = true, running = false, prev = performance.now(), slow = 0, frames = 0;
   function place(p) {
     const q = p * (KEYS.length - 1);
     const i = Math.max(0, Math.min(KEYS.length - 2, Math.floor(q))), f = ease(Math.min(1, Math.max(0, q - i)));
@@ -99,11 +99,13 @@ async function boot() {
     const goal = targetP(), diff = goal - cur;
     if (Math.abs(diff) > 0.0004 || need) {
       cur = reduced ? goal : Math.min(1, Math.max(0, cur + diff * Math.min(1, Math.max(0.08, dt / 90))));
+      // Automatisch lagere resolutie als het toestel het niet bijhoudt (pas na de opstartframes,
+      // en vóór het renderen, zodat het canvas nooit leeg in beeld komt)
+      frames++;
+      if (frames > 30 && dt > 28 && dt < 200) { if (++slow > 12 && quality > 0.6) { quality -= 0.15; applySize(); slow = 0; } } else slow = Math.max(0, slow - 1);
       place(cur);
       renderer.render(scene, camera);
       need = false;
-      // Automatisch lagere resolutie als het toestel het niet bijhoudt
-      if (dt > 28 && dt < 200) { if (++slow > 8 && quality > 0.6) { quality -= 0.15; applySize(); slow = 0; } } else slow = Math.max(0, slow - 1);
       requestAnimationFrame(frame);
     } else {
       running = false; // stil: geen frames meer tot er weer gescrold wordt
@@ -116,6 +118,9 @@ async function boot() {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { need = true; start(); } }, { rootMargin: '100px' }).observe(scrolly);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { need = true; start(); } });
   resize();
+  place(cur);
+  renderer.compile(scene, camera);
+  renderer.render(scene, camera);
   start();
   requestAnimationFrame(() => stage.classList.add('ready'));
 }
