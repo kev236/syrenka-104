@@ -2,9 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://syrena104.pl/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <image:image><image:loc>https://syrena104.pl/img/syrena-104-na-sprzedaz-przod-prawy.jpg</image:loc></image:image>
-    <image:image><image:loc>https://syrena104.pl/img/syrena-104-na-sprzedaz-przod-lewy.jpg</image:loc></image:image>
-    <image:image><image:loc>https://syrena104.pl/img/syrena-104-na-sprzedaz-tyl.jpg</image:loc></image:image>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-przod.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-bok.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-tyl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-przod-bok.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-tyl-bok.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-fotele.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-wnetrze.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-deska-rozdzielcza.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-licznik.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-silnik.jpg</image:loc></image:image>
+    <image:image><image:loc>https://syrena104.pl/img/syrena-104-bagaznik.jpg</image:loc></image:image>
   </url>
 </urlset>
